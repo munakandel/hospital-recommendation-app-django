@@ -2,7 +2,7 @@
 
 Find hospitals near you in Nepal **by specialty or by symptoms**, see them on a map sorted by distance, and get directions. Save favourite hospitals and keep a list of planned visits with a free account.
 
-**Live demo:** https://hospital-recommendation-app.onrender.com *(free server: the first visit after a quiet period takes about a minute to wake up)*
+**Live demo:** https://hospital-recommendation-app-4lee.onrender.com *(free server: the first visit after a quiet period takes about a minute to wake up)*
 Demo account: username `demo`, password `TryTheDemo2026`, or click **Log in as demo user** on the login page.
 
 Built with Django, PostgreSQL, Folium/Leaflet maps and OpenStreetMap data.
