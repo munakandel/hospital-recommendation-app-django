@@ -10,6 +10,7 @@ from .forms import ScheduleForm, PreferenceForm
 from django.contrib import messages
 from django.http import HttpResponseBadRequest
 import math
+import re
 import os
 from django.shortcuts import render, redirect
 from django.contrib.auth.forms import AuthenticationForm
@@ -33,6 +34,8 @@ SYMPTOM_KEYWORDS = {
     'Pediatrics': ['child', 'baby', 'infant', 'toddler'],
     'Psychiatry': ['anxiety', 'depress', 'stress', 'insomnia', "can't sleep", 'panic', 'mood'],
     'Oncology': ['lump', 'tumor', 'tumour', 'unexplained weight loss', 'cancer'],
+    'Dentistry': ['tooth', 'teeth', 'gum', 'dental', 'jaw pain', 'cavity'],
+    'ENT': ['ear', 'hearing', 'sore throat', 'throat', 'tonsil', 'sinus', 'nose bleed', 'nosebleed', 'blocked nose'],
 }
 
 
@@ -42,7 +45,7 @@ def get_category(symptoms):
     text = (symptoms or '').lower()
     best, best_hits = None, []
     for category, words in SYMPTOM_KEYWORDS.items():
-        hits = [w for w in words if w in text]
+        hits = [w for w in words if re.search(r"\b" + re.escape(w), text)]   # word starts only: "ear" not in "heart"
         if len(hits) > len(best_hits):
             best, best_hits = category, hits
     return best, best_hits
@@ -195,6 +198,7 @@ def search_page(request, mode, error=None):
 def run_search(request, mode):
     """Shared by search-by-specialty and search-by-symptom."""
     post = request.POST
+    place = None
     # 1. where is the user?
     if post.get("location_type") == "Current_Address":
         try:
@@ -211,7 +215,7 @@ def run_search(request, mode):
         latitude, longitude = found
 
     # 2. which specialty?
-    context = {}
+    context = {"origin": place}
     if mode == "symptom":
         symptoms = (post.get("symptoms") or "").strip()
         if not symptoms:
@@ -226,9 +230,11 @@ def run_search(request, mode):
     hospitals = Hospital.objects.all()
     if post.get("type"):
         hospitals = hospitals.filter(hosType=post.get("type"))
-    if cat:
-        # Hospitals with no specialties listed are general hospitals: keep them in.
-        hospitals = hospitals.filter(Q(hosSpec__contains=[cat]) | Q(hosSpec=[]))
+    # A hospital with no specialty, or many, is a general hospital. One with only one
+    # or two (e.g. a dental or eye hospital) is a specialist clinic: shown only when
+    # its specialty is what was asked for, never for general complaints like fever.
+    general = Q(hosSpec=[]) | Q(hosSpec__len__gte=3)
+    hospitals = hospitals.filter((Q(hosSpec__contains=[cat]) | general) if cat else general)
     try:
         radius = float(post.get("radius") or 0)
     except ValueError:

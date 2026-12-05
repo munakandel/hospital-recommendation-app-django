@@ -92,3 +92,4 @@ h1, h2, h3, .brand { font-family: "Mukta", "Source Sans 3", sans-serif; }
   #results-map { height: 340px; }
 }
 @media (prefers-reduced-motion: reduce) { .chip, .pin, .hosp { transition: none; } }
+.origin-note{font-size:.92rem;color:#5b6770;margin:.2rem 0 .6rem}

@@ -4,11 +4,12 @@
 {% block content %}
 <div class="results-head py-4">
   <h1>{{ hospitals|length }} hospital{{ hospitals|length|pluralize }}{% if radius %} within {{ radius|floatformat:"0" }} km{% endif %}</h1>
+  <p class="origin-note">{% if origin %}Distances are measured from the centre of <b>{{ origin }}</b>, not from where you are. For the hospitals truly nearest to you, search again with <a href="{% if mode == 'symptom' %}{% url 'sym_map_view' %}{% else %}{% url 'map_view' %}{% endif %}">Use my current location</a>.{% else %}Distances are measured from your current location.{% endif %}</p>
   {% if mode == 'symptom' %}
     {% if related_category %}
       <p>Your symptoms ({{ matched|join:", " }}) point to <b>{{ related_category }}</b>. Specialists are listed first, then general hospitals, nearest first.</p>
     {% else %}
-      <p>"{{ symptoms }}" doesn't point to one specialty, so any general hospital can help. Nearest first.</p>
+      <p>"{{ symptoms }}" doesn't point to one specialty, so general hospitals are shown (not specialist clinics such as dental or eye hospitals). Nearest first.</p>
     {% endif %}
   {% elif related_category %}
     <p>Showing <b>{{ related_category }}</b> specialists first, then general hospitals, nearest first.</p>

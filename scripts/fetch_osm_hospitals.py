@@ -3,7 +3,7 @@
 Runs in GitHub Actions (.github/workflows/update-hospitals.yml); writes
 hosp_rec_app/fixtures/hospitals.json, which `manage.py seed_hospitals` loads.
 No Django needed. Usage: python scripts/fetch_osm_hospitals.py"""
-import json, sys, time
+import json, re, sys, time
 from pathlib import Path
 import requests
 
@@ -24,6 +24,25 @@ SPECIALITY = {
     "psychiatry": "Psychiatry", "ophthalmology": "Ophthalmology", "pulmonology": "Pulmonology",
     "nephrology": "Nephrology", "urology": "Nephrology",
 }
+# Many specialist clinics are mapped as "hospital" with no specialty tag, so the
+# name is used too (English, romanized Nepali, Devanagari).
+NAME_HINTS = [
+    (r"dental|dentist|teeth|\bdanta|दन्त|दाँत", "Dentistry"),
+    (r"\beye\b|netra|nayan|ophthalm|vision|नेत्र|आँखा", "Ophthalmology"),
+    (r"maternity|prasuti|birthing|women'?s|gyn(a)?ec|fertility|ivf|प्रसूति", "Gynecology"),
+    (r"child|kanti|pa?ediatric|\bbal\b|बाल", "Pediatrics"),
+    (r"heart|cardi|\bmutu|मुटु", "Cardiology"),
+    (r"cancer|oncolog|tumou?r|क्यान्सर", "Oncology"),
+    (r"kidney|nephro|dialysis|urolog|mirgaula|मृगौला", "Nephrology"),
+    (r"mental|psychiatr|manasik|मानसिक", "Psychiatry"),
+    (r"ortho|bone|spine|trauma|fracture|haad", "Orthopedics"),
+    (r"\bskin\b|derma", "Dermatology"),
+    (r"neuro|brain", "Neurology"),
+    (r"\bent\b|ear,? nose|e\.n\.t", "ENT"),
+    (r"chest|lung|pulmon|tb\b|tuberculosis", "Pulmonology"),
+    (r"gastro|liver|digest", "Gastroenterology"),
+]
+
 OUT = Path(__file__).resolve().parents[1] / "hosp_rec_app" / "fixtures" / "hospitals.json"
 
 
@@ -60,6 +79,10 @@ def main():
             s = SPECIALITY.get(raw.strip().lower())
             if s and s not in specs:
                 specs.append(s)
+        if not specs:
+            for pattern, cat in NAME_HINTS:
+                if re.search(pattern, (name + " " + (t.get("name") or "")).lower()) and cat not in specs:
+                    specs.append(cat)
         op = (t.get("operator:type") or "").lower()
         addr = ", ".join(x for x in [t.get("addr:street"), t.get("addr:city") or t.get("addr:district")] if x)
         phone = (t.get("phone") or t.get("contact:phone") or "").split(";")[0].strip()

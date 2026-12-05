@@ -29,6 +29,8 @@ class Hospital(models.Model):
             ('Ophthalmology','Ophthalmology'),
             ('Pulmonology','Pulmonology'),
             ('Nephrology','Nephrology'),
+            ('Dentistry','Dentistry'),
+            ('ENT','ENT (ear, nose, throat)'),
     )
     hosSpec = ArrayField(models.CharField(max_length=50,choices=CAT))
     def __str__(self) :

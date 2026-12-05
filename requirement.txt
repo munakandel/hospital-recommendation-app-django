@@ -5,6 +5,7 @@ gunicorn==23.0.0
 whitenoise==6.8.2
 django-cors-headers==4.6.0
 django-crispy-forms==2.3
+crispy-bootstrap3==2024.1
 django-imagekit==5.0.0
 folium==0.18.0
 geocoder==1.38.1

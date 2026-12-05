@@ -59,6 +59,7 @@ INSTALLED_APPS = [
     'imagekit',
     'corsheaders',
     'crispy_forms',
+    'crispy_bootstrap3',
 ]
 
 MIDDLEWARE = [
@@ -95,6 +96,7 @@ TEMPLATES = [
 
 
 WSGI_APPLICATION = 'hos_rec_sys.wsgi.application'
+CRISPY_ALLOWED_TEMPLATE_PACKS = 'bootstrap3'
 CRISPY_TEMPLATE_PACK = 'bootstrap3'
 APPEND_SLASH=False
 
