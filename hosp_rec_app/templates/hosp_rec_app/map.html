@@ -1,14 +1,14 @@
 {% extends 'hosp_rec_app/layout.html' %}
 {% block title %}{{ hospitals|length }} hospitals near you{% endblock %}
-{% block head %}<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@5.15.4/css/all.min.css">{% endblock %}
+{% block head %}<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">{% endblock %}
 {% block content %}
 <div class="results-head py-4">
   <h1>{{ hospitals|length }} hospital{{ hospitals|length|pluralize }}{% if radius %} within {{ radius|floatformat:"0" }} km{% endif %}</h1>
   {% if mode == 'symptom' %}
     {% if related_category %}
-      <p>Your symptoms ({{ matched|join:", " }}) point to <b>{{ related_category }}</b>. Specialists are listed first, then general hospitals.</p>
+      <p>Your symptoms ({{ matched|join:", " }}) point to <b>{{ related_category }}</b>. Specialists are listed first, then general hospitals, nearest first.</p>
     {% else %}
-      <p>No specialty matched "{{ symptoms }}", so all hospitals are shown, nearest first. Try simpler words such as "fever", "cough" or "back pain".</p>
+      <p>"{{ symptoms }}" doesn't point to one specialty, so any general hospital can help. Nearest first.</p>
     {% endif %}
   {% elif related_category %}
     <p>Showing <b>{{ related_category }}</b> specialists first, then general hospitals, nearest first.</p>
@@ -18,14 +18,14 @@
   <p class="mt-2"><a href="{% if mode == 'symptom' %}{% url 'search_by_sym' %}{% else %}{% url 'search' %}{% endif %}">← New search</a></p>
 </div>
 <div class="row">
-  <div class="col-lg-6 mb-4">
-    <div class="panel py-2">
+  <div class="col-lg-6 mb-4 order-2 order-lg-1">
+    <div class="panel py-2" id="list">
       {% for h in hospitals %}
-      <article class="hosp">
+      <article class="hosp" id="h{{ forloop.counter }}" data-i="{{ forloop.counter }}" tabindex="0">
         <span class="num">{{ forloop.counter }}</span>
         <div>
           <h3>{{ h.hosName }}</h3>
-          <div class="meta">{{ h.hosType }}{% if h.address %} · {{ h.address }}{% endif %}{% if h.contact %} · <a href="tel:{{ h.contact }}">{{ h.contact }}</a>{% endif %}</div>
+          <div class="meta">{{ h.hosType }}{% if h.address %}, {{ h.address }}{% endif %}</div>
           <div>
             {% if h.saved %}<span class="tag saved">★ Favourite</span>{% endif %}
             {% for s in h.hosSpec %}<span class="tag {% if s == related_category %}spec{% endif %}">{{ s }}</span>{% empty %}<span class="tag">General hospital</span>{% endfor %}
@@ -35,6 +35,7 @@
               <input type="hidden" name="id" value="{{ h.hosId }}"><input type="hidden" name="latitude" value="{{ latitude }}"><input type="hidden" name="longitude" value="{{ longitude }}">
               <button class="btn btn-primary" type="submit">Directions</button>
             </form>
+            {% if h.contact %}<a class="btn btn-outline-primary" href="tel:{{ h.contact }}">Call {{ h.contact }}</a>{% endif %}
             {% if user.is_authenticated and not h.saved %}
             <form action="{% url 'preferences' %}" method="post" class="d-inline">{% csrf_token %}
               <input type="hidden" name="preferred_hosp" value="{{ h.hosId }}">
@@ -51,8 +52,50 @@
     </div>
     {% if not user.is_authenticated and hospitals %}<p class="mt-2" style="color:var(--muted);font-size:15px"><a href="{% url 'login' %}">Log in</a> to save favourites; they'll show first in every search.</p>{% endif %}
   </div>
-  <div class="col-lg-6 mb-4">
-    <div class="mapbox">{{ map|safe }}</div>
+  <div class="col-lg-6 mb-4 order-1 order-lg-2">
+    <div class="mapbox"><div id="results-map" aria-label="Map of the results"></div></div>
   </div>
 </div>
+{{ pins|json_script:"pins" }}
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function () {
+  if (!window.L) return;
+  var pins = JSON.parse(document.getElementById("pins").textContent);
+  var me = [{{ latitude|stringformat:"f" }}, {{ longitude|stringformat:"f" }}], radiusKm = {{ radius|default:0|stringformat:"f" }};
+  var map = L.map("results-map", { scrollWheelZoom: false }).setView(me, 13);
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>', maxZoom: 19
+  }).addTo(map);
+  if (radiusKm > 0) L.circle(me, { radius: radiusKm * 1000, color: "#0F5BA7", weight: 1, fillOpacity: 0.05, dashArray: "4 6", interactive: false }).addTo(map);
+  L.marker(me, { icon: L.divIcon({ className: "", html: '<span class="me-dot"></span>', iconSize: [22, 22], iconAnchor: [11, 11] }) })
+    .bindTooltip("You are here").addTo(map);
+  var markers = {};
+  pins.slice(0, 60).forEach(function (p) {
+    var m = L.marker([p.lat, p.lon], { icon: L.divIcon({ className: "", html: '<span class="pin"><b>' + p.i + "</b></span>", iconSize: [28, 28], iconAnchor: [14, 14] }), riseOnHover: true })
+      .bindTooltip(p.n.replace(/</g, "&lt;") + ", " + p.d + " km").addTo(map);
+    m.on("click", function () { focus(p.i, true); });
+    markers[p.i] = m;
+  });
+  var near = pins.slice(0, 8).map(function (p) { return [p.lat, p.lon]; });
+  if (near.length) map.fitBounds(L.latLngBounds(near.concat([me])), { padding: [36, 36], maxZoom: 15 });
+
+  var active = null;
+  function focus(i, scroll) {
+    if (active) { active.card.classList.remove("on"); active.el && active.el.classList.remove("on"); }
+    var card = document.getElementById("h" + i), m = markers[i];
+    var el = m && m.getElement() && m.getElement().querySelector(".pin");
+    if (card) { card.classList.add("on"); if (scroll) card.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+    if (el) { el.classList.add("on"); m.setZIndexOffset(1000); }
+    active = { card: card, el: el };
+  }
+  document.querySelectorAll(".hosp").forEach(function (card) {
+    var i = +card.dataset.i;
+    card.addEventListener("mouseenter", function () { focus(i, false); });
+    card.addEventListener("focus", function () { focus(i, false); if (markers[i]) map.panTo(markers[i].getLatLng()); });
+  });
+})();
+</script>
 {% endblock %}

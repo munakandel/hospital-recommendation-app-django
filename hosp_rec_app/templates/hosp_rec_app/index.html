@@ -1,26 +1,31 @@
 {% extends 'hosp_rec_app/layout.html' %}
 {% block title %}Find a hospital near you{% endblock %}
+{% block head %}<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">{% endblock %}
 {% block content %}
-<section class="hero">
-  <h1>Find the right hospital near you, fast.</h1>
-  <p class="lead mt-3">Search hospitals in Nepal by the care you need or by how you feel. See them on a map, sorted by distance, and get directions in one tap.</p>
+<section class="home-hero">
+  <div class="home-copy">
+    <p class="np" lang="ne">नजिकको अस्पताल खोज्नुहोस्</p>
+    <h1>Find the right hospital near you, fast.</h1>
+    <p class="lead">Tell us what's wrong or what care you need. We'll list hospitals in Nepal by distance, put them on a map, and give you directions.</p>
+    <p class="quick-label">What's going on?</p>
+    <div class="quick">
+      {% for label, q in quick %}<a class="chip" href="{% url 'search_by_sym' %}?q={{ q|urlencode }}">{{ label }}</a>{% endfor %}
+      <a class="chip chip-alt" href="{% url 'search_by_sym' %}">Something else…</a>
+    </div>
+    <p class="or">Know the department? <a href="{% url 'search' %}">Search by specialty</a></p>
+  </div>
+  <figure class="home-map">
+    <div id="overview" aria-label="Map of hospitals in the database"></div>
+    <figcaption><span class="dot red"></span>Specialty listed <span class="dot blue"></span>General hospital <span class="cap-count"><b>{{ count }}</b> hospital{{ count|pluralize }} on the map</span></figcaption>
+  </figure>
 </section>
-<div class="row">
-  <div class="col-md-6 mb-3">
-    <a class="panel entry" href="{% url 'search_by_sym' %}">
-      <div class="ico" aria-hidden="true">✚</div>
-      <h3>Search by symptom</h3>
-      <p>Describe what's wrong, for example "chest pain" or "skin rash", and see hospitals for the matching specialty.</p>
-    </a>
-  </div>
-  <div class="col-md-6 mb-3">
-    <a class="panel entry" href="{% url 'search' %}">
-      <div class="ico" aria-hidden="true">⌕</div>
-      <h3>Search by specialty</h3>
-      <p>Pick a department such as cardiology or orthopedics, government or private, and how far you can travel.</p>
-    </a>
-  </div>
-</div>
+
+<section class="steps" aria-label="How it works">
+  <div class="step"><b>1</b><span>Describe a symptom or pick a specialty</span></div>
+  <div class="step"><b>2</b><span>Share your location or type a place</span></div>
+  <div class="step"><b>3</b><span>See the nearest matching hospitals and get directions</span></div>
+</section>
+
 <div class="row mt-2">
   <div class="col-lg-8 mb-3">
     <div class="panel">
@@ -39,4 +44,34 @@
     <p class="note mb-0"><b>Emergency?</b> Don't search: call <b>102</b> for an ambulance in Nepal. This tool suggests hospitals; it is not medical advice.</p>
   </div>
 </div>
+{{ hospitals|json_script:"hosp-data" }}
+{% endblock %}
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+(function () {
+  var data = JSON.parse(document.getElementById("hosp-data").textContent);
+  if (!window.L) return;
+  var map = L.map("overview", { zoomControl: false, scrollWheelZoom: false, attributionControl: true }).setView([27.7, 85.33], 12);
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>', maxZoom: 18
+  }).addTo(map);
+  L.control.zoom({ position: "bottomright" }).addTo(map);
+  if (!data.length) return;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var bounds = L.latLngBounds(data.map(function (h) { return [h.lat, h.lon]; }));
+  map.fitBounds(bounds, { padding: [24, 24] });
+  // one orchestrated moment: hospitals appear from the centre outwards
+  var c = bounds.getCenter();
+  data.sort(function (a, b) { return map.distance(c, [a.lat, a.lon]) - map.distance(c, [b.lat, b.lon]); });
+  data.forEach(function (h, i) {
+    var add = function () {
+      L.circleMarker([h.lat, h.lon], { radius: h.s.length ? 6 : 4.5, weight: 2, color: "#fff", fillColor: h.s.length ? "#C8102E" : "#0F5BA7", fillOpacity: 0.95 })
+        .bindTooltip("<b>" + h.n.replace(/</g, "&lt;") + "</b><br>" + h.t + ", " + (h.s.length ? h.s.join(", ") : "general hospital"))
+        .addTo(map);
+    };
+    reduce ? add() : setTimeout(add, 200 + i * Math.min(25, 1500 / data.length));
+  });
+})();
+</script>
 {% endblock %}

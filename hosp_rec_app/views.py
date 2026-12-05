@@ -72,7 +72,15 @@ def calculate_distance(lat1, lon1, lat2, lon2):
     return distance
 
 def index(request):  # public: visitors can browse and search without an account
-    return render(request, 'hosp_rec_app/index.html')
+    hospitals = [{"n": h.hosName, "lat": h.hosLat, "lon": h.hosLong, "t": h.hosType, "s": h.hosSpec or []}
+                 for h in Hospital.objects.all()]
+    return render(request, "hosp_rec_app/index.html", {
+        "hospitals": hospitals, "count": len(hospitals),
+        "quick": [("Fever", "fever"), ("Chest pain", "chest pain"), ("Broken bone", "fracture"),
+                  ("Skin rash", "rash"), ("Pregnancy", "pregnancy"), ("Child is unwell", "child"),
+                  ("Headache", "headache"), ("Stomach pain", "stomach pain")],
+    })
+
 
 def about(request):  # public: visitors can browse and search without an account
     return render(request,'hosp_rec_app/about.html')
@@ -180,7 +188,8 @@ def geocode(place):
 
 def search_page(request, mode, error=None):
     return render(request, f"hosp_rec_app/{'search' if mode == 'category' else 'search_by_sym'}.html", {
-        "types": Hospital.TYPES, "cats": Hospital.CAT, "radii": RADII, "error": error, "form": request.POST})
+        "types": Hospital.TYPES, "cats": Hospital.CAT, "radii": RADII, "error": error,
+        "form": request.POST or {"symptoms": request.GET.get("q", ""), "category": request.GET.get("cat", "")}})
 
 
 def run_search(request, mode):
@@ -237,16 +246,10 @@ def run_search(request, mode):
     # saved favourites first, then specialists, then nearest
     results.sort(key=lambda h: (not h.saved, not h.specialist, h.distance))
 
-    # 4. map: you + up to 50 nearest results
-    fmap = folium.Map(location=[latitude, longitude], zoom_start=13, control_scale=True)
-    folium.Marker([latitude, longitude], tooltip="You are here", icon=folium.Icon(color="blue", icon="user", prefix="fa")).add_to(fmap)
-    for i, h in enumerate(results[:50], 1):
-        folium.Marker([h.hosLat, h.hosLong], tooltip=f"{i}. {h.hosName} ({h.distance:.1f} km)",
-                      icon=folium.Icon(color="red", icon="plus", prefix="fa")).add_to(fmap)
-    if results:
-        pts = [[latitude, longitude]] + [[h.hosLat, h.hosLong] for h in results[:10]]
-        fmap.fit_bounds([[min(p[0] for p in pts), min(p[1] for p in pts)], [max(p[0] for p in pts), max(p[1] for p in pts)]], padding=(20, 20))
-    context.update(map=fmap._repr_html_(), hospitals=results, latitude=latitude, longitude=longitude,
+    # 4. data for the interactive map on the results page
+    pins = [{"i": i, "n": h.hosName, "lat": h.hosLat, "lon": h.hosLong, "d": round(h.distance, 1)}
+            for i, h in enumerate(results, 1)]
+    context.update(pins=pins, hospitals=results, latitude=latitude, longitude=longitude,
                    radius=radius, mode=mode, type=post.get("type") or "")
     return render(request, "hosp_rec_app/map.html", context)
 

@@ -9,10 +9,11 @@ Built with Django, PostgreSQL, Folium/Leaflet maps and OpenStreetMap data.
 
 ## Features
 
+- **One-tap search from the home page.** Tap "Chest pain", "Broken bone", "Fever" and more, or see every hospital on a live map first.
 - **Search by symptom.** Type symptoms such as "chest pain, palpitations"; the app suggests the matching specialty (here Cardiology) and lists specialists first. This is keyword matching, not a diagnosis, and the app says so.
 - **Search by specialty.** Pick a department, government or private hospitals, and a distance.
 - **Nearest first.** Every result shows its distance; favourites and matching specialists are listed first.
-- **Map and directions.** Results are shown on a map beside the list; **Directions** opens a route (OpenRouteService when a key is set, otherwise Google Maps).
+- **Interactive map.** Numbered pins match the list: hover a hospital to find it on the map, click a pin to find it in the list. Your search radius is drawn as a circle. **Directions** opens a route (OpenRouteService when a key is set, otherwise Google Maps).
 - **Use my location or type a place.** Place names are looked up with OpenStreetMap Nominatim, preferring Nepal.
 - **Accounts.** Favourites (shown first in every search) and a visit schedule. Searching needs no account.
 
@@ -24,7 +25,8 @@ The original was a team minor project (see Credits). This version makes it deplo
 | --- | --- | --- |
 | Symptom search | Called OpenAI's retired `davinci` model, so every search crashed | Free, instant keyword matcher with 12 specialties |
 | Access | Every page required an account | Search is public; accounts only for favourites and visits |
-| Results | Unsorted names behind a "Show map" pop-up | Sorted by distance, with type, specialties, phone; map beside the list |
+| Results | Unsorted names behind a "Show map" pop-up | Sorted by distance, with type, specialties, phone; interactive map linked to the list |
+| Home page | Stock photo and four buttons | Live map of all hospitals and one-tap symptom search |
 | Errors | An unknown place or a blocked location crashed the page | Clear messages that say what to do |
 | Logout | "Logout" links went to the login page without logging out | Real logout |
 | Data | Empty database on a fresh install | `seed_hospitals` loads real hospitals from OpenStreetMap |
