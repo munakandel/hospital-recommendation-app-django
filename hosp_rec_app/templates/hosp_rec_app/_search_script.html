@@ -1,0 +1,30 @@
+<script>
+(function () {
+  var cur = document.getElementById("current_address"), typed = document.getElementById("enter_location");
+  var place = document.getElementById("location"), status = document.getElementById("loc-status");
+  var lat = document.getElementById("latitude"), lon = document.getElementById("longitude");
+  var form = place.form, submit = form.querySelector("[type=submit]");
+  function say(msg, cls) { status.textContent = msg; status.className = "loc-status " + (cls || ""); }
+  function locate() {
+    if (!navigator.geolocation) { say("Your browser can't share its location. Type a place instead.", "err"); typed.checked = true; sync(); return; }
+    say("Finding your location…");
+    navigator.geolocation.getCurrentPosition(function (p) {
+      lat.value = p.coords.latitude.toFixed(6); lon.value = p.coords.longitude.toFixed(6);
+      say("Location found.", "ok");
+    }, function () {
+      say("Location access was blocked. Allow it in your browser, or type a place.", "err");
+    }, { enableHighAccuracy: true, timeout: 10000 });
+  }
+  function sync() {
+    place.style.display = typed.checked ? "block" : "none";
+    place.required = typed.checked;
+    if (typed.checked) say(""); else if (!lat.value) locate(); else say("Location found.", "ok");
+  }
+  cur.addEventListener("change", sync); typed.addEventListener("change", sync);
+  form.addEventListener("submit", function (e) {
+    if (cur.checked && !lat.value) { e.preventDefault(); say("Still finding your location… try again in a moment, or type a place.", "err"); locate(); return; }
+    submit.disabled = true; submit.textContent = "Searching…";
+  });
+  sync();
+})();
+</script>

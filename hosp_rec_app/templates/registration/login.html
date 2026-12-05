@@ -1,9 +1,9 @@
 
 <head>
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/js/bootstrap.min.js"></script>
   
     <style>
       body {
@@ -75,7 +75,21 @@
   <body>
     <div class="container">
       <h2>Login</h2>
-      <form method="post">
+      {% if demo_username %}
+      <div class="alert alert-info" style="margin-top:20px">
+        <strong>Just looking around?</strong> Use the demo account:
+        username <code>{{ demo_username }}</code>, password <code>{{ demo_password }}</code>.
+        <button type="button" class="btn btn-sm btn-info ml-2" id="demo-login">Log in as demo user</button>
+      </div>
+      <script>
+        document.getElementById('demo-login').addEventListener('click', function () {
+          document.getElementById('id_username').value = '{{ demo_username|escapejs }}';
+          document.getElementById('id_password').value = '{{ demo_password|escapejs }}';
+          document.getElementById('login-form').submit();
+        });
+      </script>
+      {% endif %}
+      <form method="post" id="login-form">
         {% csrf_token %}
         {{ form.as_p }}
         <div class="form-group">

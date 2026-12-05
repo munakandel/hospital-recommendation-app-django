@@ -1,52 +1,51 @@
 from django.shortcuts import render,redirect,get_object_or_404
+from django.db.models import Q
 from .models import Hospital,UserResponse,Preference,Schedule
 import folium
 import geocoder
 import requests
-import openai
 from django.contrib.auth.views import PasswordResetConfirmView
 from django.contrib.auth.decorators import login_required
 from .forms import ScheduleForm, PreferenceForm
 from django.contrib import messages
 from django.http import HttpResponseBadRequest
 import math
+import os
 from django.shortcuts import render, redirect
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth import login, logout
 from .forms import CustomUserCreationForm
 
-openai.api_key = 'YOUR_API_KEY'
+# Symptom -> specialty matching.
+# The original version called OpenAI's "davinci" completion model, which OpenAI has
+# retired, so every symptom search crashed. This keyword matcher is free, instant and
+# never goes down; each specialty lists the symptoms that point to it.
+SYMPTOM_KEYWORDS = {
+    'Cardiology': ['chest pain', 'chest tightness', 'palpitation', 'heart', 'shortness of breath on exertion', 'high blood pressure', 'hypertension', 'irregular heartbeat'],
+    'Neurology': ['headache', 'migraine', 'seizure', 'numbness', 'tingling', 'dizziness', 'vertigo', 'memory', 'tremor', 'paralysis', 'fainting'],
+    'Orthopedics': ['fracture', 'broken', 'joint pain', 'back pain', 'knee', 'shoulder', 'sprain', 'bone', 'neck pain', 'hip'],
+    'Gastroenterology': ['stomach', 'abdominal', 'diarrhea', 'diarrhoea', 'constipation', 'vomiting', 'nausea', 'acidity', 'heartburn', 'indigestion', 'bloating', 'jaundice'],
+    'Pulmonology': ['cough', 'breathing', 'breathless', 'wheezing', 'asthma', 'phlegm', 'lung'],
+    'Dermatology': ['rash', 'itch', 'skin', 'acne', 'eczema', 'hair loss', 'pimple', 'hives'],
+    'Ophthalmology': ['eye', 'vision', 'blurred', 'red eye', 'watery eyes'],
+    'Nephrology': ['kidney', 'urine', 'urination', 'swelling in legs', 'flank pain'],
+    'Gynecology': ['period', 'menstrual', 'pregnan', 'pelvic', 'vaginal'],
+    'Pediatrics': ['child', 'baby', 'infant', 'toddler'],
+    'Psychiatry': ['anxiety', 'depress', 'stress', 'insomnia', "can't sleep", 'panic', 'mood'],
+    'Oncology': ['lump', 'tumor', 'tumour', 'unexplained weight loss', 'cancer'],
+}
 
-import openai
-from .models import Hospital
 
-def get_category(probable_disease):
-    hospital_categories = Hospital.CAT
-    categories_list = [cat[0] for cat in hospital_categories]
-    prompt = f"Probable disease: {probable_disease}\nHospital specializations: {', '.join(categories_list)}\nRecommended category:"
-    response = openai.Completion.create(
-        engine="davinci",
-        prompt=prompt,
-        max_tokens=5,
-        temperature=0.1
-    )
-
-    recommended_category = response.choices[0].text.strip()
-    return recommended_category
-
-
-def get_probable_disease(gender, symptoms):
-    prompt = f"Patient gender: {gender}\nSymptoms: {symptoms}\nProbable disease:"
-
-    response = openai.Completion.create(
-        engine="davinci",
-        prompt=prompt,
-        max_tokens=5,
-        temperature=2
-    )
-
-    probable_disease = response.choices[0].text.strip()
-    return probable_disease
+def get_category(symptoms):
+    """Return (specialty, matched_symptoms) for the specialty whose keywords match
+    the most symptoms, or (None, []) when nothing matches."""
+    text = (symptoms or '').lower()
+    best, best_hits = None, []
+    for category, words in SYMPTOM_KEYWORDS.items():
+        hits = [w for w in words if w in text]
+        if len(hits) > len(best_hits):
+            best, best_hits = category, hits
+    return best, best_hits
 
 
 class CustomPasswordResetConfirmView(PasswordResetConfirmView):
@@ -72,32 +71,20 @@ def calculate_distance(lat1, lon1, lat2, lon2):
     distance = radius * c
     return distance
 
-@login_required
-def index(request):
+def index(request):  # public: visitors can browse and search without an account
     return render(request, 'hosp_rec_app/index.html')
 
-@login_required
-def about(request):
+def about(request):  # public: visitors can browse and search without an account
     return render(request,'hosp_rec_app/about.html')
 
-@login_required
-def contact(request):
+def contact(request):  # public: visitors can browse and search without an account
     return render(request,'hosp_rec_app/contact.html')
 
-@login_required
-def search(request):
-    context = {
-        'types':Hospital.TYPES,
-        'cats':Hospital.CAT
-    }
-    return render(request,'hosp_rec_app/search.html',context)
+def search(request):  # public: visitors can browse and search without an account
+    return search_page(request, "category")
 
-@login_required
-def search_by_sym(request):
-    context = {
-        'types':Hospital.TYPES,
-    }
-    return render(request,'hosp_rec_app/search_by_sym.html',context)
+def search_by_sym(request):  # public: visitors can browse and search without an account
+    return search_page(request, "symptom")
 
 @login_required
 def response_received(request):
@@ -113,7 +100,7 @@ def response_received(request):
         response.save()
         return render(request,'hosp_rec_app/resp_sub.html')
 
-    return(request, 'hosp_rec_app/contact.html')
+    return render(request, 'hosp_rec_app/contact.html')
 
 @login_required
 def schedule(request):
@@ -141,8 +128,10 @@ def preference(request):
         if form.is_valid():
             preference = form.save(commit=False)
             preference.user = request.user
-            preference.save()
-            return redirect('preferences')
+            if not Preference.objects.filter(user=request.user, preferred_hosp=preference.preferred_hosp).exists():
+                preference.save()
+            messages.success(request, f"Saved {preference.preferred_hosp.hosName} to your favourites.")
+        return redirect('preferences')
     else:
         item_list = Preference.objects.filter(user=request.user)
         form = PreferenceForm()
@@ -169,115 +158,109 @@ def pref_remove(request, pk):
     return redirect('preferences')
 
 
-@login_required
-def map_view(request):
+RADII = [1, 2, 3, 5, 10, 15, 20, 0]          # km; 0 = any distance
 
-    preferred_list = Preference.objects.filter(user=request.user)
-    preferred_hosp_ids = preferred_list.values_list('preferred_hosp__hosId', flat=True)
+
+def geocode(place):
+    """Place name -> (lat, lon) via OpenStreetMap Nominatim, preferring Nepal."""
+    try:
+        r = requests.get("https://nominatim.openstreetmap.org/search",
+                         params={"q": place, "format": "json", "limit": 1, "countrycodes": "np"},
+                         headers={"User-Agent": "hospital-finder-demo (munakandel.com.np)"}, timeout=10)
+        hits = r.json()
+        if not hits:   # not found in Nepal: try anywhere
+            r = requests.get("https://nominatim.openstreetmap.org/search",
+                             params={"q": place, "format": "json", "limit": 1},
+                             headers={"User-Agent": "hospital-finder-demo (munakandel.com.np)"}, timeout=10)
+            hits = r.json()
+        return (float(hits[0]["lat"]), float(hits[0]["lon"])) if hits else None
+    except Exception:
+        return None
+
+
+def search_page(request, mode, error=None):
+    return render(request, f"hosp_rec_app/{'search' if mode == 'category' else 'search_by_sym'}.html", {
+        "types": Hospital.TYPES, "cats": Hospital.CAT, "radii": RADII, "error": error, "form": request.POST})
+
+
+def run_search(request, mode):
+    """Shared by search-by-specialty and search-by-symptom."""
+    post = request.POST
+    # 1. where is the user?
+    if post.get("location_type") == "Current_Address":
+        try:
+            latitude, longitude = float(post.get("latitude")), float(post.get("longitude"))
+        except (TypeError, ValueError):
+            return search_page(request, mode, "We couldn't get your location. Allow location access in your browser, or type a place instead.")
+    else:
+        place = (post.get("location") or "").strip()
+        if not place:
+            return search_page(request, mode, "Type a place (for example Baneshwor, Kathmandu) or use your current location.")
+        found = geocode(place)
+        if not found:
+            return search_page(request, mode, f"We couldn't find \"{place}\". Try a nearby landmark or a larger area name.")
+        latitude, longitude = found
+
+    # 2. which specialty?
+    context = {}
+    if mode == "symptom":
+        symptoms = (post.get("symptoms") or "").strip()
+        if not symptoms:
+            return search_page(request, mode, "Describe at least one symptom, for example \"chest pain\" or \"skin rash\".")
+        cat, matched = get_category(symptoms)
+        context.update(symptoms=symptoms, matched=matched, related_category=cat)
+    else:
+        cat = post.get("category") or None
+        context["related_category"] = cat
+
+    # 3. filter, measure, sort
+    hospitals = Hospital.objects.all()
+    if post.get("type"):
+        hospitals = hospitals.filter(hosType=post.get("type"))
+    if cat:
+        # Hospitals with no specialties listed are general hospitals: keep them in.
+        hospitals = hospitals.filter(Q(hosSpec__contains=[cat]) | Q(hosSpec=[]))
+    try:
+        radius = float(post.get("radius") or 0)
+    except ValueError:
+        radius = 0
+    saved = set()
+    if request.user.is_authenticated:
+        saved = set(Preference.objects.filter(user=request.user).values_list("preferred_hosp__hosId", flat=True))
+    results = []
+    for h in hospitals:
+        h.distance = calculate_distance(latitude, longitude, h.hosLat, h.hosLong)
+        if radius == 0 or h.distance <= radius:
+            h.saved = h.hosId in saved
+            h.specialist = bool(cat and cat in (h.hosSpec or []))
+            results.append(h)
+    # saved favourites first, then specialists, then nearest
+    results.sort(key=lambda h: (not h.saved, not h.specialist, h.distance))
+
+    # 4. map: you + up to 50 nearest results
+    fmap = folium.Map(location=[latitude, longitude], zoom_start=13, control_scale=True)
+    folium.Marker([latitude, longitude], tooltip="You are here", icon=folium.Icon(color="blue", icon="user", prefix="fa")).add_to(fmap)
+    for i, h in enumerate(results[:50], 1):
+        folium.Marker([h.hosLat, h.hosLong], tooltip=f"{i}. {h.hosName} ({h.distance:.1f} km)",
+                      icon=folium.Icon(color="red", icon="plus", prefix="fa")).add_to(fmap)
+    if results:
+        pts = [[latitude, longitude]] + [[h.hosLat, h.hosLong] for h in results[:10]]
+        fmap.fit_bounds([[min(p[0] for p in pts), min(p[1] for p in pts)], [max(p[0] for p in pts), max(p[1] for p in pts)]], padding=(20, 20))
+    context.update(map=fmap._repr_html_(), hospitals=results, latitude=latitude, longitude=longitude,
+                   radius=radius, mode=mode, type=post.get("type") or "")
+    return render(request, "hosp_rec_app/map.html", context)
+
+
+def map_view(request):  # public: visitors can browse and search without an account
     if request.method == "POST":
-        location_type = request.POST.get('location_type')
-        cat = request.POST.get('category')
-        type = request.POST.get('type')
-        radius = request.POST.get('radius')
-        if location_type == 'Current_Address':
-            latitude = request.POST.get('latitude')
-            longitude = request.POST.get('longitude')
-        else:
-            location = request.POST.get('location') 
-            geolocator = geocoder.osm(location)
-            latitude = geolocator.lat
-            longitude = geolocator.lng
+        return run_search(request, "category")
+    return search_page(request, "category")
 
-        # create a folium map centered on the location
-        map = folium.Map(location=[latitude, longitude], zoom_start=11)    
-        # add a marker at the location
-        folium.Marker(location=[latitude, longitude], tooltip="Here You are", popup="Your Location", icon=folium.Icon(color='blue')).add_to(map)
 
-        hospitals = Hospital.objects.all()
-        if type:
-            hospitals = hospitals.filter(hosType=type)
-        if cat:
-            hospitals = hospitals.filter(hosSpec__contains=[cat])
-        # print(hospitals)
-
-        if preferred_list:
-            preferred_hospitals = hospitals.filter(hosId__in=preferred_hosp_ids)
-            remaining_hospitals = hospitals.exclude(hosId__in=preferred_hosp_ids)
-            hospitals = list(preferred_hospitals) + list(remaining_hospitals)
-
-        if radius and float(radius) != 0:
-            filtered_hospitals = []
-
-            for hospital in hospitals:
-                distance = calculate_distance(latitude,longitude,hospital.hosLat,hospital.hosLong)
-                if distance <= float(radius):
-                    filtered_hospitals.append(hospital)
-
-            hospitals = filtered_hospitals
-
-        for hospital in hospitals:
-            folium.Marker(location=[hospital.hosLat, hospital.hosLong], tooltip=hospital.hosName, popup=hospital.hosName, icon=folium.Icon(color='red')).add_to(map)
-           
-        return render(request, 'hosp_rec_app/map.html', {'map': map._repr_html_(), 'hospitals':hospitals,'latitude':latitude, 'longitude':longitude})
-    
-    return render(request, "hosp_rec_app/search.html",{ 'types':Hospital.TYPES,'cats':Hospital.CAT} )
-
-@login_required
-def sym_map_view(request):
-    preferred_list = Preference.objects.filter(user=request.user)
-    preferred_hosp_ids = preferred_list.values_list('preferred_hosp__hosId', flat=True)
+def sym_map_view(request):  # public
     if request.method == "POST":
-        print(request.POST)
-        location_type = request.POST.get('location_type')
-        symptoms = request.POST.get('symptoms')
-        gender = request.POST.get('gender')
-        type = request.POST.get('type')
-        radius = request.POST.get('radius')
-        if location_type == 'Current_Address':      
-            latitude = request.POST.get('latitude')
-            longitude = request.POST.get('longitude')
-        else:
-            location = request.POST.get('location') 
-            geolocator = geocoder.osm(location)
-            latitude = geolocator.lat
-            longitude = geolocator.lng
-        probable_disease = get_probable_disease(gender=gender, symptoms=symptoms)
-        related_category = get_category(probable_disease=probable_disease)
-        related_category = related_category.strip()
-        cat = related_category
-        # create a folium map centered on the location
-        map = folium.Map(location=[latitude, longitude], zoom_start=11)    
-        # add a marker at the location
-        folium.Marker(location=[latitude, longitude], tooltip="Here You are", popup="Your Location", icon=folium.Icon(color='blue')).add_to(map)
-
-        hospitals = Hospital.objects.all()
-        if type:
-            hospitals = hospitals.filter(hosType=type)
-        # if cat:
-        #     hospitals = hospitals.filter(hosSpec__contains=[cat])
-        # print(hospitals)
-
-        if preferred_list:
-            preferred_hospitals = hospitals.filter(hosId__in=preferred_hosp_ids)
-            remaining_hospitals = hospitals.exclude(hosId__in=preferred_hosp_ids)
-            hospitals = list(preferred_hospitals) + list(remaining_hospitals)
-
-        if radius and float(radius) != 0:
-            filtered_hospitals = []
-
-            for hospital in hospitals:
-                distance = calculate_distance(latitude,longitude,hospital.hosLat,hospital.hosLong)
-                if distance <= float(radius):
-                    filtered_hospitals.append(hospital)
-
-            hospitals = filtered_hospitals
-
-        for hospital in hospitals:
-            folium.Marker(location=[hospital.hosLat, hospital.hosLong], tooltip=hospital.hosName, popup=hospital.hosName, icon=folium.Icon(color='red')).add_to(map)
-           
-        return render(request, 'hosp_rec_app/map.html', {'map': map._repr_html_(), 'probable_disease':probable_disease, 'related_category':related_category, 'hospitals':hospitals, 'latitude':latitude, 'longitude':longitude})
-    
-    return render(request, "hosp_rec_app/search_by_sym.html",{ 'types':Hospital.TYPES,'cats':Hospital.CAT} )
+        return run_search(request, "symptom")
+    return search_page(request, "symptom")
 
 
 def direction(request):
@@ -290,21 +273,24 @@ def direction(request):
     else:
         return HttpResponseBadRequest('Invalid request method')
 
-    hospital = Hospital.objects.get(hosId=id)
+    hospital = get_object_or_404(Hospital, hosId=id)
     start_point = (latitude, longitude)
-    print(start_point)
     end_point = (hospital.hosLat, hospital.hosLong)
     url = 'https://api.openrouteservice.org/v2/directions/driving-car'
     params = {
-        'api_key': 'Add your key from open route service',
+        'api_key': os.environ.get('ORS_API_KEY', ''),
         'start': f'{start_point[1]},{start_point[0]}',
         'end': f'{end_point[1]},{end_point[0]}',
     }
-    response = requests.get(url, params=params).json()
+    if not params['api_key']:
+        return redirect(f"https://www.google.com/maps/dir/?api=1&origin={latitude},{longitude}"
+                        f"&destination={hospital.hosLat},{hospital.hosLong}")
+    response = requests.get(url, params=params, timeout=15).json()
     try:
         coordinates = response['features'][0]['geometry']['coordinates']
-    except IndexError:
-        return HttpResponseBadRequest('No route found')
+    except (IndexError, KeyError):
+        return redirect(f"https://www.google.com/maps/dir/?api=1&origin={latitude},{longitude}"
+                        f"&destination={hospital.hosLat},{hospital.hosLong}")
     coordinates = [[c[1], c[0]] for c in coordinates]  # Convert coordinates to correct format
     map = folium.Map(location=start_point, zoom_start=14)
     folium.Marker(location=start_point, tooltip="Start").add_to(map)
@@ -332,7 +318,11 @@ def login_view(request):
             return redirect('home')
     else:
         form = AuthenticationForm()
-    return render(request, 'registration/login.html', {'form': form})
+    return render(request, 'registration/login.html', {
+        'form': form,
+        'demo_username': os.environ.get('DEMO_USERNAME', ''),
+        'demo_password': os.environ.get('DEMO_PASSWORD', ''),
+    })
 
 @login_required
 def logout_view(request):

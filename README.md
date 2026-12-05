@@ -1,48 +1,61 @@
-# Hospital recommendation system
+# Hospital Finder (Nepal)
 
-***
+Find hospitals near you in Nepal **by specialty or by symptoms**, see them on a map sorted by distance, and get directions. Save favourite hospitals and keep a list of planned visits with a free account.
 
-> - This is a project carried out as ***Minor Project*** under the curriculum.
+**Live demo:** https://hospital-recommendation-app.onrender.com *(free server: the first visit after a quiet period takes about a minute to wake up)*
+Demo account: username `demo`, password `TryTheDemo2026`, or click **Log in as demo user** on the login page.
 
-> - The user can search for *hospitals* within their preferred *search radius*
+Built with Django, PostgreSQL, Folium/Leaflet maps and OpenStreetMap data.
 
-> - The user can view their and the hospitals around them location in the *map*. The application uses python *Folium* library for rendering maps.
+## Features
 
-> - The user can either *search-by-category* of the diseases or can *search-by-symptom* to find hospitals. The application uses *OpenAI API's davinci auto-complete model* to find related category according to *symptoms*.
+- **Search by symptom.** Type symptoms such as "chest pain, palpitations"; the app suggests the matching specialty (here Cardiology) and lists specialists first. This is keyword matching, not a diagnosis, and the app says so.
+- **Search by specialty.** Pick a department, government or private hospitals, and a distance.
+- **Nearest first.** Every result shows its distance; favourites and matching specialists are listed first.
+- **Map and directions.** Results are shown on a map beside the list; **Directions** opens a route (OpenRouteService when a key is set, otherwise Google Maps).
+- **Use my location or type a place.** Place names are looked up with OpenStreetMap Nominatim, preferring Nepal.
+- **Accounts.** Favourites (shown first in every search) and a visit schedule. Searching needs no account.
 
-> - The user can view the *route* to hospitals from current location or the entered location. The application uses *Open Route Service* to get the route and python *geocoder* library to convert entered location into latitude and longitude.
+## What changed in this version (Dec 2026)
 
-> - The user can also add their *Schedule* to visit the hospital.
+The original was a team minor project (see Credits). This version makes it deployable and easier to use:
 
-> - The user can add a hospital to **Preference list** after which the hospital will be listed on top if it satisfies the user's search criteria
+| Area | Before | Now |
+| --- | --- | --- |
+| Symptom search | Called OpenAI's retired `davinci` model, so every search crashed | Free, instant keyword matcher with 12 specialties |
+| Access | Every page required an account | Search is public; accounts only for favourites and visits |
+| Results | Unsorted names behind a "Show map" pop-up | Sorted by distance, with type, specialties, phone; map beside the list |
+| Errors | An unknown place or a blocked location crashed the page | Clear messages that say what to do |
+| Logout | "Logout" links went to the login page without logging out | Real logout |
+| Data | Empty database on a fresh install | `seed_hospitals` loads real hospitals from OpenStreetMap |
+| Speed | 84 MB background images, two Bootstrap versions, a retired CDN | 184 KB images, one Bootstrap version on jsDelivr |
+| Security | Secret key in code, `ALLOWED_HOSTS = ['*']`, CORS open to all | Keys from environment variables, restricted hosts, secure cookies |
 
-***
-To run the application run the following commands (*Make sure you have python and pip installed*)
+## Run it locally
 
-> - Browse to the directory where you want to store the application and run the following commmand in the command line
-  ```git clone https://github.com/nabin25/hospital-recommendation-app-django.git```
+```bash
+git clone https://github.com/munakandel/hospital-recommendation-app-django.git
+cd hospital-recommendation-app-django
+python -m venv venv && source venv/bin/activate
+pip install -r requirement.txt
+# a local PostgreSQL database named Hosp_rec_db (or set DATABASE_URL)
+python manage.py migrate
+python manage.py seed_hospitals          # real hospitals from OpenStreetMap (Kathmandu Valley)
+python manage.py runserver
+```
 
-> - cd inside the cloned folder and make a python virtual environment using the following command
-  ```virtualenv <env_name>```<br/>
-  If virtualenv is not installed run `pip install virtualenv`
+Optional environment variables: `ORS_API_KEY` (OpenRouteService directions), `DEMO_USERNAME` / `DEMO_PASSWORD` (demo account, created by `python manage.py create_demo_user`).
 
+To load your own hospital list instead, put a Django fixture at `hosp_rec_app/fixtures/hospitals.json` (`python manage.py dumpdata hosp_rec_app.Hospital --indent 2`).
 
-> - activate the virtual environment by running following code
-    ```<env_name>/Scripts/activate```
+## Deploy (free): Render + Neon
 
-> - Install the requirements using the given command
-    ```pip install -r requirement.txt```
+1. Create a free PostgreSQL database on [Neon](https://neon.com) and copy its connection string.
+2. On [Render](https://render.com): **New → Blueprint**, pick this repo. Render reads `render.yaml` and asks for `DATABASE_URL` (paste the Neon string) and `ORS_API_KEY` (optional).
+3. The build runs `build.sh`: install, collect static files, migrate, load hospitals, create the demo user.
 
-> - Run the following command to make migrations and apply those changes in database<br/>
-    ```python manage.py makemigrations```<br/>
-    ```python manage.py migrate```
+## Credits
 
-> - To create a superuser use the command and enter the credentials
-    ```python manage.py createsuperuser```
-
-> - Then run the server using the following code. The server should be live on 'http://localhost:8000'
-      ```python manage.py runserver```
-
-***
-
-*Make sure to add your OpenAI and Open Route Service API key for the full functioning of the project*
+- Original team minor project: [nabin25/hospital-recommendation-app-django](https://github.com/nabin25/hospital-recommendation-app-django) (Nabin Paudyal and team).
+- Deployment, fixes and redesign in this version: Muna Kandel.
+- Hospital locations © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright).

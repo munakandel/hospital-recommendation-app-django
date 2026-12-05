@@ -1,22 +1,24 @@
-databases:
-  - name: hosp-rec-db
-    plan: free
-
+# Render Blueprint. Database: a free Neon Postgres (doesn't expire, unlike Render's
+# free Postgres, which is deleted after 30 days). Paste its connection string into
+# DATABASE_URL when Render asks.
 services:
   - type: web
     name: hospital-recommendation-app
     runtime: python
     plan: free
     buildCommand: "./build.sh"
-    startCommand: "gunicorn hos_rec_sys.wsgi:application"
+    startCommand: "gunicorn hos_rec_sys.wsgi:application --workers 2 --timeout 60"
+    healthCheckPath: /login/
     envVars:
-      - key: DATABASE_URL
-        fromDatabase:
-          name: hosp-rec-db
-          property: connectionString
-      - key: SECRET_KEY
-        generateValue: true
-      - key: WEB_CONCURRENCY
-        value: 4
       - key: PYTHON_VERSION
         value: 3.11.9
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: ORS_API_KEY
+        sync: false
+      - key: DEMO_USERNAME
+        value: demo
+      - key: DEMO_PASSWORD
+        value: TryTheDemo2026

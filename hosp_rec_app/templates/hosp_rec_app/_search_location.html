@@ -1,0 +1,26 @@
+<div class="form-group">
+  <label>Where are you?</label>
+  <div class="loc-choice">
+    <label><input type="radio" name="location_type" value="Current_Address" id="current_address" {% if form.location_type != 'Enter_Location' %}checked{% endif %}>Use my location</label>
+    <label><input type="radio" name="location_type" value="Enter_Location" id="enter_location" {% if form.location_type == 'Enter_Location' %}checked{% endif %}>Type a place</label>
+  </div>
+  <input type="text" class="form-control mt-2" name="location" id="location" placeholder="e.g. Baneshwor, Kathmandu" value="{{ form.location|default:'' }}" autocomplete="off">
+  <p class="loc-status" id="loc-status" role="status"></p>
+  <input type="hidden" id="latitude" name="latitude" value="{{ form.latitude|default:'' }}">
+  <input type="hidden" id="longitude" name="longitude" value="{{ form.longitude|default:'' }}">
+</div>
+<div class="form-row">
+  <div class="form-group col-sm-6">
+    <label for="type">Hospital type</label>
+    <select id="type" name="type" class="custom-select">
+      <option value="">Any</option>
+      {% for t in types %}<option value="{{ t.0 }}" {% if form.type == t.0 %}selected{% endif %}>{{ t.1 }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="form-group col-sm-6">
+    <label for="radius">Within</label>
+    <select id="radius" name="radius" class="custom-select">
+      {% for r in radii %}<option value="{{ r }}" {% if form.radius == r|stringformat:'s' or not form.radius and r == 10 %}selected{% endif %}>{% if r %}{{ r }} km{% else %}Any distance{% endif %}</option>{% endfor %}
+    </select>
+  </div>
+</div>
