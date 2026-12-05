@@ -108,7 +108,10 @@
    "hosLong": 85.336916,
    "contact": "01-4959560, 01-",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Gynecology",
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -136,7 +139,9 @@
    "hosLong": 85.374875,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Dentistry"
+   ]
   }
  },
  {
@@ -192,7 +197,9 @@
    "hosLong": 85.32902,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Gynecology"
+   ]
   }
  },
  {
@@ -584,7 +591,9 @@
    "hosLong": 85.280008,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Dentistry"
+   ]
   }
  },
  {
@@ -696,7 +705,9 @@
    "hosLong": 85.345222,
    "contact": "014111627",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -808,7 +819,9 @@
    "hosLong": 85.082011,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pulmonology"
+   ]
   }
  },
  {
@@ -852,7 +865,9 @@
    "hosLong": 82.07338,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Gynecology"
+   ]
   }
  },
  {
@@ -1034,7 +1049,9 @@
    "hosLong": 83.479885,
    "contact": "+977 071-502101",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -1496,7 +1513,9 @@
    "hosLong": 85.492346,
    "contact": "11663058",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Orthopedics"
+   ]
   }
  },
  {
@@ -1848,7 +1867,9 @@
    "hosLong": 83.809676,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -1976,7 +1997,9 @@
    "hosLong": 82.741285,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Gynecology"
+   ]
   }
  },
  {
@@ -2004,7 +2027,9 @@
    "hosLong": 86.492229,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -2074,7 +2099,9 @@
    "hosLong": 83.421493,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pulmonology"
+   ]
   }
  },
  {
@@ -2186,7 +2213,9 @@
    "hosLong": 81.607473,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -2214,7 +2243,9 @@
    "hosLong": 80.855365,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Gynecology"
+   ]
   }
  },
  {
@@ -2228,7 +2259,9 @@
    "hosLong": 80.897976,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Gynecology"
+   ]
   }
  },
  {
@@ -3040,7 +3073,9 @@
    "hosLong": 85.318779,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Gynecology"
+   ]
   }
  },
  {
@@ -3222,7 +3257,9 @@
    "hosLong": 84.583347,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Psychiatry"
+   ]
   }
  },
  {
@@ -3549,7 +3586,9 @@
    "hosLong": 85.535321,
    "contact": "011661580",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -4055,7 +4094,9 @@
    "hosLong": 82.316238,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -4125,7 +4166,9 @@
    "hosLong": 85.309085,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Dentistry"
+   ]
   }
  },
  {
@@ -4195,7 +4238,9 @@
    "hosLong": 88.157665,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -4209,7 +4254,9 @@
    "hosLong": 88.158083,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -4629,7 +4676,9 @@
    "hosLong": 81.616087,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -4776,7 +4825,9 @@
    "hosLong": 85.333528,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -4790,7 +4841,9 @@
    "hosLong": 85.330626,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -4888,7 +4941,9 @@
    "hosLong": 84.626996,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -4916,7 +4971,9 @@
    "hosLong": 83.24897,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -4930,7 +4987,9 @@
    "hosLong": 83.03344,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pulmonology"
+   ]
   }
  },
  {
@@ -5308,7 +5367,9 @@
    "hosLong": 85.313067,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Orthopedics"
+   ]
   }
  },
  {
@@ -5350,7 +5411,9 @@
    "hosLong": 85.318916,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Gynecology"
+   ]
   }
  },
  {
@@ -5630,7 +5693,9 @@
    "hosLong": 85.510833,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -5688,7 +5753,9 @@
    "hosLong": 85.343644,
    "contact": "+977-014371374",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Cardiology"
+   ]
   }
  },
  {
@@ -5772,7 +5839,9 @@
    "hosLong": 85.328709,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Cardiology"
+   ]
   }
  },
  {
@@ -5786,7 +5855,9 @@
    "hosLong": 85.322406,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Psychiatry"
+   ]
   }
  },
  {
@@ -5800,7 +5871,9 @@
    "hosLong": 85.313702,
    "contact": null,
    "hosType": "Government",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -5814,7 +5887,9 @@
    "hosLong": 85.38263,
    "contact": null,
    "hosType": "Government",
-   "hosSpec": []
+   "hosSpec": [
+    "Pulmonology"
+   ]
   }
  },
  {
@@ -5926,7 +6001,9 @@
    "hosLong": 85.492079,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Orthopedics"
+   ]
   }
  },
  {
@@ -6052,7 +6129,9 @@
    "hosLong": 86.075718,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -6280,7 +6359,9 @@
    "hosLong": 85.415594,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Psychiatry"
+   ]
   }
  },
  {
@@ -6462,7 +6543,9 @@
    "hosLong": 85.328622,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -6546,7 +6629,9 @@
    "hosLong": 85.357607,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Dentistry"
+   ]
   }
  },
  {
@@ -6602,7 +6687,9 @@
    "hosLong": 83.997822,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Nephrology"
+   ]
   }
  },
  {
@@ -6616,7 +6703,9 @@
    "hosLong": 85.318187,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "ENT"
+   ]
   }
  },
  {
@@ -6644,7 +6733,9 @@
    "hosLong": 85.326364,
    "contact": "+977 01 4515461",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -6686,7 +6777,10 @@
    "hosLong": 85.30967,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Psychiatry",
+    "Neurology"
+   ]
   }
  },
  {
@@ -6714,7 +6808,9 @@
    "hosLong": 85.318165,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Dentistry"
+   ]
   }
  },
  {
@@ -6798,7 +6894,9 @@
    "hosLong": 85.344818,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -6966,7 +7064,9 @@
    "hosLong": 85.328674,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Gastroenterology"
+   ]
   }
  },
  {
@@ -7022,7 +7122,9 @@
    "hosLong": 85.381191,
    "contact": null,
    "hosType": "Government",
-   "hosSpec": []
+   "hosSpec": [
+    "Orthopedics"
+   ]
   }
  },
  {
@@ -7036,7 +7138,9 @@
    "hosLong": 85.297104,
    "contact": null,
    "hosType": "Government",
-   "hosSpec": []
+   "hosSpec": [
+    "Pulmonology"
+   ]
   }
  },
  {
@@ -7106,7 +7210,9 @@
    "hosLong": 85.295765,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Nephrology"
+   ]
   }
  },
  {
@@ -7120,7 +7226,9 @@
    "hosLong": 85.314724,
    "contact": null,
    "hosType": "Government",
-   "hosSpec": []
+   "hosSpec": [
+    "Oncology"
+   ]
   }
  },
  {
@@ -7148,7 +7256,9 @@
    "hosLong": 85.352604,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Gynecology"
+   ]
   }
  },
  {
@@ -7288,7 +7398,11 @@
    "hosLong": 85.353553,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology",
+    "Pediatrics",
+    "ENT"
+   ]
   }
  },
  {
@@ -7372,7 +7486,9 @@
    "hosLong": 85.306603,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Dentistry"
+   ]
   }
  },
  {
@@ -7414,7 +7530,9 @@
    "hosLong": 85.547728,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -7428,7 +7546,9 @@
    "hosLong": 85.380271,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Dentistry"
+   ]
   }
  },
  {
@@ -7470,7 +7590,9 @@
    "hosLong": 84.416593,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Oncology"
+   ]
   }
  },
  {
@@ -7498,7 +7620,9 @@
    "hosLong": 85.39177,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -7736,7 +7860,9 @@
    "hosLong": 87.991061,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -7778,7 +7904,9 @@
    "hosLong": 84.005943,
    "contact": "061 501140",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -7980,7 +8108,9 @@
    "hosLong": 87.284396,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Neurology"
+   ]
   }
  },
  {
@@ -8008,7 +8138,9 @@
    "hosLong": 84.428735,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -8078,7 +8210,9 @@
    "hosLong": 85.317981,
    "contact": "01-4240384",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Dentistry"
+   ]
   }
  },
  {
@@ -8134,7 +8268,9 @@
    "hosLong": 83.97742,
    "contact": "+977-(061)-4611",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -8290,7 +8426,9 @@
    "hosLong": 84.429332,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -8304,7 +8442,9 @@
    "hosLong": 84.429212,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Dentistry"
+   ]
   }
  },
  {
@@ -8318,7 +8458,9 @@
    "hosLong": 84.428653,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Orthopedics"
+   ]
   }
  },
  {
@@ -8486,7 +8628,9 @@
    "hosLong": 85.527107,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Oncology"
+   ]
   }
  },
  {
@@ -8542,7 +8686,9 @@
    "hosLong": 85.322648,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Gynecology"
+   ]
   }
  },
  {
@@ -8728,7 +8874,9 @@
    "hosLong": 84.11982,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Dentistry"
+   ]
   }
  },
  {
@@ -8784,7 +8932,9 @@
    "hosLong": 85.316458,
    "contact": "015551345",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -8868,7 +9018,9 @@
    "hosLong": 85.344862,
    "contact": "015100930",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -9274,7 +9426,9 @@
    "hosLong": 87.990537,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -9400,7 +9554,9 @@
    "hosLong": 85.338899,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Oncology"
+   ]
   }
  },
  {
@@ -9599,7 +9755,9 @@
    "hosLong": 84.315761,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pulmonology"
+   ]
   }
  },
  {
@@ -9627,7 +9785,9 @@
    "hosLong": 81.616006,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -9641,7 +9801,9 @@
    "hosLong": 81.62851,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -9683,7 +9845,9 @@
    "hosLong": 83.984939,
    "contact": "+977 61 530725,",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -9809,7 +9973,9 @@
    "hosLong": 87.999111,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Psychiatry"
+   ]
   }
  },
  {
@@ -9879,7 +10045,10 @@
    "hosLong": 83.981935,
    "contact": "+977 61 440144",
    "hosType": "Government",
-   "hosSpec": []
+   "hosSpec": [
+    "Gynecology",
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -9991,7 +10160,9 @@
    "hosLong": 85.281235,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -10075,7 +10246,9 @@
    "hosLong": 85.46598,
    "contact": "+97715091629",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Oncology"
+   ]
   }
  },
  {
@@ -10400,7 +10573,9 @@
    "hosLong": 85.333226,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Dermatology"
+   ]
   }
  },
  {
@@ -10428,7 +10603,9 @@
    "hosLong": 85.341301,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Cardiology"
+   ]
   }
  },
  {
@@ -10500,7 +10677,9 @@
    "hosLong": 80.568572,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -10542,7 +10721,9 @@
    "hosLong": 85.336939,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Dentistry"
+   ]
   }
  },
  {
@@ -10654,7 +10835,9 @@
    "hosLong": 87.271207,
    "contact": "+97721436360",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -10836,7 +11019,9 @@
    "hosLong": 84.894455,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -10892,7 +11077,9 @@
    "hosLong": 85.311591,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Psychiatry"
+   ]
   }
  },
  {
@@ -11382,7 +11569,9 @@
    "hosLong": 87.68556,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -11550,7 +11739,10 @@
    "hosLong": 85.321584,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Nephrology",
+    "Neurology"
+   ]
   }
  },
  {
@@ -11830,7 +12022,9 @@
    "hosLong": 85.088086,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Gynecology"
+   ]
   }
  },
  {
@@ -12224,7 +12418,9 @@
    "hosLong": 84.430785,
    "contact": "+977 56516287",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -12280,7 +12476,9 @@
    "hosLong": 84.429444,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -12392,7 +12590,10 @@
    "hosLong": 84.422115,
    "contact": "056528538",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Dentistry",
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -12476,7 +12677,9 @@
    "hosLong": 85.381088,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pulmonology"
+   ]
   }
  },
  {
@@ -13066,7 +13269,9 @@
    "hosLong": 81.618203,
    "contact": "9881525150",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Gynecology"
+   ]
   }
  },
  {
@@ -13094,7 +13299,9 @@
    "hosLong": 81.63665,
    "contact": "81520598",
    "hosType": "Government",
-   "hosSpec": []
+   "hosSpec": [
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -13206,7 +13413,9 @@
    "hosLong": 84.807784,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -13416,7 +13625,9 @@
    "hosLong": 87.290876,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -14934,7 +15145,9 @@
    "hosLong": 80.553203,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Dentistry"
+   ]
   }
  },
  {
@@ -15158,7 +15371,9 @@
    "hosLong": 83.717977,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pulmonology"
+   ]
   }
  },
  {
@@ -15552,7 +15767,9 @@
    "hosLong": 85.28418,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -15804,7 +16021,9 @@
    "hosLong": 81.603606,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -16196,7 +16415,9 @@
    "hosLong": 81.614098,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -16280,7 +16501,9 @@
    "hosLong": 83.600775,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -16294,7 +16517,9 @@
    "hosLong": 83.458448,
    "contact": "071-535845",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -16378,7 +16603,9 @@
    "hosLong": 85.325276,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Gynecology"
+   ]
   }
  },
  {
@@ -16420,7 +16647,9 @@
    "hosLong": 87.997796,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Oncology"
+   ]
   }
  },
  {
@@ -16434,7 +16663,9 @@
    "hosLong": 82.316038,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -16532,7 +16763,9 @@
    "hosLong": 81.57314,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Oncology"
+   ]
   }
  },
  {
@@ -16560,7 +16793,9 @@
    "hosLong": 86.855455,
    "contact": "9805919656",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -16672,7 +16907,9 @@
    "hosLong": 80.559678,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -16700,7 +16937,9 @@
    "hosLong": 86.764976,
    "contact": "9804700916",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "ENT"
+   ]
   }
  },
  {
@@ -16728,7 +16967,9 @@
    "hosLong": 87.692313,
    "contact": "023-585411",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Dermatology"
+   ]
   }
  },
  {
@@ -16770,7 +17011,9 @@
    "hosLong": 87.697275,
    "contact": "023-586060",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Dermatology"
+   ]
   }
  },
  {
@@ -16812,7 +17055,9 @@
    "hosLong": 84.502317,
    "contact": "9851074484",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -16840,7 +17085,9 @@
    "hosLong": 87.269115,
    "contact": "00977025525555",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Gynecology"
+   ]
   }
  },
  {
@@ -16924,7 +17171,9 @@
    "hosLong": 85.91726,
    "contact": "044520187, 0445",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -17022,7 +17271,9 @@
    "hosLong": 85.912509,
    "contact": "041521648",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Orthopedics"
+   ]
   }
  },
  {
@@ -17106,7 +17357,9 @@
    "hosLong": 85.919872,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -17204,7 +17457,9 @@
    "hosLong": 85.784087,
    "contact": "9869999422",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -17218,7 +17473,9 @@
    "hosLong": 85.807197,
    "contact": "044-520668",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -17302,7 +17559,9 @@
    "hosLong": 87.279663,
    "contact": "9852032590",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -17316,7 +17575,9 @@
    "hosLong": 87.277025,
    "contact": "9804324502",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Orthopedics"
+   ]
   }
  },
  {
@@ -17330,7 +17591,9 @@
    "hosLong": 87.28441,
    "contact": "9852029037",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Orthopedics"
+   ]
   }
  },
  {
@@ -17372,7 +17635,9 @@
    "hosLong": 87.284738,
    "contact": "9852030815",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Gynecology"
+   ]
   }
  },
  {
@@ -17400,7 +17665,9 @@
    "hosLong": 87.283873,
    "contact": "9842066650",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Oncology"
+   ]
   }
  },
  {
@@ -17414,7 +17681,9 @@
    "hosLong": 87.284573,
    "contact": "9852033809",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -17526,7 +17795,9 @@
    "hosLong": 87.336931,
    "contact": "026-523418",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -17610,7 +17881,9 @@
    "hosLong": 83.457848,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -17736,7 +18009,9 @@
    "hosLong": 85.711505,
    "contact": "011-620274",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -17890,7 +18165,9 @@
    "hosLong": 84.885834,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Neurology"
+   ]
   }
  },
  {
@@ -18058,7 +18335,9 @@
    "hosLong": 84.863281,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -18072,7 +18351,9 @@
    "hosLong": 84.862534,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Dentistry"
+   ]
   }
  },
  {
@@ -18086,7 +18367,9 @@
    "hosLong": 84.864059,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -18660,7 +18943,9 @@
    "hosLong": 81.641926,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -18786,7 +19071,9 @@
    "hosLong": 81.341972,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -18912,7 +19199,9 @@
    "hosLong": 86.746612,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -18926,7 +19215,9 @@
    "hosLong": 86.752327,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -18940,7 +19231,9 @@
    "hosLong": 86.75061,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Gynecology"
+   ]
   }
  },
  {
@@ -18954,7 +19247,9 @@
    "hosLong": 80.550393,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -18982,7 +19277,10 @@
    "hosLong": 85.155083,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology",
+    "ENT"
+   ]
   }
  },
  {
@@ -19136,7 +19434,9 @@
    "hosLong": 84.765306,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -21434,7 +21734,9 @@
    "hosLong": 86.484795,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Orthopedics"
+   ]
   }
  },
  {
@@ -21448,7 +21750,9 @@
    "hosLong": 86.48024,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Oncology"
+   ]
   }
  },
  {
@@ -21588,7 +21892,9 @@
    "hosLong": 85.275726,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -21644,7 +21950,9 @@
    "hosLong": 85.28125,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -21658,7 +21966,9 @@
    "hosLong": 85.27655,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -21826,7 +22136,9 @@
    "hosLong": 83.476885,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Cardiology"
+   ]
   }
  },
  {
@@ -21854,7 +22166,9 @@
    "hosLong": 82.297206,
    "contact": "+977-9857825181",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Dentistry"
+   ]
   }
  },
  {
@@ -21896,7 +22210,9 @@
    "hosLong": 83.284187,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -22054,7 +22370,10 @@
    "hosLong": 85.332842,
    "contact": "014354537",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Gynecology",
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -22244,7 +22563,10 @@
    "hosLong": 85.309802,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Psychiatry",
+    "Neurology"
+   ]
   }
  },
  {
@@ -22314,7 +22636,9 @@
    "hosLong": 81.632136,
    "contact": "81524267",
    "hosType": "Government",
-   "hosSpec": []
+   "hosSpec": [
+    "Pulmonology"
+   ]
   }
  },
  {
@@ -22566,7 +22890,9 @@
    "hosLong": 87.704134,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pediatrics"
+   ]
   }
  },
  {
@@ -22580,7 +22906,9 @@
    "hosLong": 82.065133,
    "contact": "9843069261",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Gynecology"
+   ]
   }
  },
  {
@@ -22664,7 +22992,9 @@
    "hosLong": 85.318001,
    "contact": "014233733,42338",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Neurology"
+   ]
   }
  },
  {
@@ -22692,7 +23022,9 @@
    "hosLong": 81.8565,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -22888,7 +23220,9 @@
    "hosLong": 85.347324,
    "contact": "014600202,46007",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Dentistry"
+   ]
   }
  },
  {
@@ -22944,7 +23278,9 @@
    "hosLong": 86.198292,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Gynecology"
+   ]
   }
  },
  {
@@ -22972,7 +23308,9 @@
    "hosLong": 86.208314,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -22986,7 +23324,9 @@
    "hosLong": 85.318441,
    "contact": "014245554",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "ENT"
+   ]
   }
  },
  {
@@ -23056,7 +23396,9 @@
    "hosLong": 84.409615,
    "contact": null,
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Gynecology"
+   ]
   }
  },
  {
@@ -23268,7 +23610,9 @@
    "hosLong": 82.295757,
    "contact": "+977-82-523125",
    "hosType": "Private",
-   "hosSpec": []
+   "hosSpec": [
+    "Pediatrics"
+   ]
   }
  },
  {
