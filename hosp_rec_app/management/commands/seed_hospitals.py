@@ -15,6 +15,7 @@ from django.core.management import call_command
 from django.core.management.base import BaseCommand
 
 from hosp_rec_app.models import Hospital
+from hosp_rec_app.specialty_hints import specialties_from_name
 
 FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "hospitals.json"
 KATHMANDU_VALLEY = "27.55,85.18,27.82,85.55"
@@ -52,6 +53,8 @@ class Command(BaseCommand):
             added = updated = 0
             for r in rows:
                 f = dict(r["fields"]); f.pop("hosImage", None)
+                if not f.get("hosSpec"):   # e.g. "City Dental Clinic" -> Dentistry
+                    f["hosSpec"] = specialties_from_name(f.get("hosName"))
                 _, created = Hospital.objects.update_or_create(hosId=r["pk"], defaults=f)
                 added += created; updated += not created
             self.stdout.write(f"Hospital data: {added} added, {updated} updated, {Hospital.objects.count()} in total.")
