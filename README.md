@@ -29,7 +29,7 @@ The original was a team minor project (see Credits). This version makes it deplo
 | Home page | Stock photo and four buttons | Live map of all hospitals and one-tap symptom search |
 | Errors | An unknown place or a blocked location crashed the page | Clear messages that say what to do |
 | Logout | "Logout" links went to the login page without logging out | Real logout |
-| Data | Empty database on a fresh install | `seed_hospitals` loads real hospitals from OpenStreetMap |
+| Data | Empty database on a fresh install | Every hospital in Nepal from OpenStreetMap, refreshed weekly by a GitHub Action |
 | Speed | 84 MB background images, two Bootstrap versions, a retired CDN | 184 KB images, one Bootstrap version on jsDelivr |
 | Security | Secret key in code, `ALLOWED_HOSTS = ['*']`, CORS open to all | Keys from environment variables, restricted hosts, secure cookies |
 
@@ -42,13 +42,15 @@ python -m venv venv && source venv/bin/activate
 pip install -r requirement.txt
 # a local PostgreSQL database named Hosp_rec_db (or set DATABASE_URL)
 python manage.py migrate
-python manage.py seed_hospitals          # real hospitals from OpenStreetMap (Kathmandu Valley)
+python manage.py seed_hospitals          # loads hosp_rec_app/fixtures/hospitals.json
 python manage.py runserver
 ```
 
 Optional environment variables: `ORS_API_KEY` (OpenRouteService directions), `DEMO_USERNAME` / `DEMO_PASSWORD` (demo account, created by `python manage.py create_demo_user`).
 
-To load your own hospital list instead, put a Django fixture at `hosp_rec_app/fixtures/hospitals.json` (`python manage.py dumpdata hosp_rec_app.Hospital --indent 2`).
+## Hospital data
+
+`hosp_rec_app/fixtures/hospitals.json` holds every hospital in Nepal mapped on OpenStreetMap (name, location, government or private, phone, and specialties where mappers recorded them). The **Update hospital data** GitHub Action (`.github/workflows/update-hospitals.yml`) refreshes it every Monday with `scripts/fetch_osm_hospitals.py`, and every deploy syncs the database from it. Hospitals without listed specialties are treated as general hospitals. Missing or wrong data can be fixed on [openstreetmap.org](https://www.openstreetmap.org), which also improves maps for everyone.
 
 ## Deploy (free): Render + Neon
 

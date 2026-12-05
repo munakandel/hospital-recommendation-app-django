@@ -1,0 +1,31 @@
+# Downloads every hospital in Nepal from OpenStreetMap into
+# hosp_rec_app/fixtures/hospitals.json and commits it. Render then redeploys
+# and loads the new data. Runs on demand, weekly, and when this setup changes.
+name: Update hospital data
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"      # Mondays 03:17 UTC
+  push:
+    branches: [master]
+    paths:
+      - scripts/fetch_osm_hospitals.py
+      - .github/workflows/update-hospitals.yml
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - run: python scripts/fetch_osm_hospitals.py
+      - name: Commit if the data changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add hosp_rec_app/fixtures/hospitals.json
+          git diff --cached --quiet && echo "No changes" || (git commit -m "Update hospital data from OpenStreetMap" && git push)

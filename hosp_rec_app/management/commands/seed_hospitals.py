@@ -1,13 +1,13 @@
 """Fill an empty Hospital table.
 
-1. If hosp_rec_app/fixtures/hospitals.json exists (your original data, exported with
-   `python manage.py dumpdata hosp_rec_app.Hospital --indent 2 > hosp_rec_app/fixtures/hospitals.json`),
-   load it.
+1. If hosp_rec_app/fixtures/hospitals.json exists (written weekly by the
+   "Update hospital data" GitHub Action from OpenStreetMap), sync from it.
 2. Otherwise import real hospitals from OpenStreetMap for the Kathmandu Valley
    (or any area: --bbox south,west,north,east).
 
-Does nothing if hospitals already exist, so it is safe to run on every deploy.
+Safe to run on every deploy.
 """
+import json
 from pathlib import Path
 
 import requests
@@ -45,12 +45,19 @@ class Command(BaseCommand):
         parser.add_argument("--force", action="store_true", help="Import even if hospitals exist")
 
     def handle(self, *args, bbox, force, **opts):
+        if FIXTURE.exists():
+            # Sync from the data file on every deploy: add new hospitals, update
+            # changed ones, keep the rest (so saved favourites stay valid).
+            rows = json.loads(FIXTURE.read_text())
+            added = updated = 0
+            for r in rows:
+                f = dict(r["fields"]); f.pop("hosImage", None)
+                _, created = Hospital.objects.update_or_create(hosId=r["pk"], defaults=f)
+                added += created; updated += not created
+            self.stdout.write(f"Hospital data: {added} added, {updated} updated, {Hospital.objects.count()} in total.")
+            return
         if Hospital.objects.exists() and not force:
             self.stdout.write(f"{Hospital.objects.count()} hospitals already loaded; nothing to do.")
-            return
-        if FIXTURE.exists():
-            call_command("loaddata", str(FIXTURE))
-            self.stdout.write(f"Loaded hospitals from {FIXTURE.name}.")
             return
         self.import_osm(bbox)
 
