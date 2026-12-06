@@ -7,6 +7,12 @@ Demo account: username `demo`, password `TryTheDemo2026`, or click **Log in as d
 
 Built with Django, PostgreSQL, Folium/Leaflet maps and OpenStreetMap data.
 
+| Search by symptom | Nearest results |
+|---|---|
+| ![Search by symptom](docs/screenshot-search.png) | ![Results list and map](docs/screenshot-results.png) |
+
+![Home page with every hospital on a map of Nepal](docs/screenshot-home.png)
+
 ## Features
 
 - **One-tap search from the home page.** Tap "Chest pain", "Broken bone", "Fever" and more, or see every hospital on a live map first.
