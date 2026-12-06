@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="{% static 'app.css' %}">
   {% block head %}{% endblock %}
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
   <header class="topbar">
     <div class="container d-flex align-items-center justify-content-between py-2 flex-wrap">
       <a class="brand" href="{% url 'home' %}"><span class="cross" aria-hidden="true"></span>Hospital Finder</a>
@@ -32,9 +32,7 @@
     {% block content %}{% endblock %}
   </main>
   <footer class="container">
-    Hospital data from <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.
-    Originally built as a team minor project; this version is maintained by <a href="https://munakandel.com.np" target="_top">Muna Kandel</a>.
-    Not a medical service: in an emergency, call 102 (ambulance) or 100 (police) in Nepal.
+    Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a> · <a href="https://munakandel.com.np" target="_top">Muna Kandel</a>
   </footer>
   {% block scripts %}{% endblock %}
 </body>

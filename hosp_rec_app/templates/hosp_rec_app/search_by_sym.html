@@ -1,23 +1,28 @@
 {% extends 'hosp_rec_app/layout.html' %}
+{% load static %}
 {% block title %}Search by symptom{% endblock %}
+{% block body_class %}photo-page{% endblock %}
 {% block content %}
-<div class="row justify-content-center py-4">
-  <div class="col-lg-7">
-    <h1 class="h2">Search by symptom</h1>
-    <p style="color:var(--muted)">Describe what's wrong and we'll suggest the specialty to look for. Know the department already? <a href="{% url 'search' %}">Search by specialty</a>.</p>
-    {% if error %}<div class="alert alert-warning">{{ error }}</div>{% endif %}
-    <form class="panel" action="{% url 'sym_map_view' %}" method="post">
-      {% csrf_token %}
-      <div class="form-group">
-        <label for="symptoms">Symptoms</label>
-        <input type="text" id="symptoms" name="symptoms" class="form-control" required placeholder="e.g. chest pain, shortness of breath" value="{{ form.symptoms|default:'' }}">
-        <small class="form-text" style="color:var(--muted)">Separate several symptoms with commas.</small>
+<section class="photo-hero" style="--photo: url('{% static 'images/background.jpg' %}')">
+  <div class="container">
+    <div class="glass">
+      <div class="seg" role="tablist" aria-label="Search type">
+        <a href="{% url 'search_by_sym' %}" class="on" aria-current="page">By symptom</a>
+        <a href="{% url 'search' %}" class="" >By specialty</a>
       </div>
-      {% include 'hosp_rec_app/_search_location.html' %}
-      <button type="submit" class="btn btn-primary btn-lg btn-block">Find hospitals</button>
-    </form>
-    <p class="note mt-3">This suggests a specialty from keywords. It is not a diagnosis. For chest pain, trouble breathing or heavy bleeding, call <b>102</b> now.</p>
+      {% if error %}<div class="alert alert-warning">{{ error }}</div>{% endif %}
+      <form action="{% url 'sym_map_view' %}" method="post">
+        {% csrf_token %}
+        <div class="form-group">
+          <label for="symptoms">Symptoms</label>
+          <input type="text" id="symptoms" name="symptoms" class="form-control" required placeholder="e.g. fever, chest pain, toothache" value="{{ form.symptoms|default:'' }}">
+        </div>
+        {% include 'hosp_rec_app/_search_location.html' %}
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Find hospitals</button>
+      </form>
+      <p class="sos">Emergency? Call <b>102</b></p>
+    </div>
   </div>
-</div>
+</section>
 {% endblock %}
 {% block scripts %}{% include 'hosp_rec_app/_search_script.html' %}{% endblock %}

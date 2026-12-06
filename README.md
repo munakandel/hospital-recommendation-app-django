@@ -7,11 +7,13 @@ Demo account: username `demo`, password `TryTheDemo2026`, or click **Log in as d
 
 Built with Django, PostgreSQL, Folium/Leaflet maps and OpenStreetMap data.
 
-| Search by symptom | Nearest results |
+| Search by symptom | Search by specialty |
 |---|---|
-| ![Search by symptom](docs/screenshot-search.png) | ![Results list and map](docs/screenshot-results.png) |
+| ![Search by symptom](docs/screenshot-search.png) | ![Search by specialty](docs/screenshot-specialty.png) |
 
-![Home page with every hospital on a map of Nepal](docs/screenshot-home.png)
+| Nearest results | Home |
+|---|---|
+| ![Results list and map](docs/screenshot-results.png) | ![Every hospital on a map of Nepal](docs/screenshot-home.png) |
 
 ## Features
 

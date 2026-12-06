@@ -1,24 +1,31 @@
 {% extends 'hosp_rec_app/layout.html' %}
+{% load static %}
 {% block title %}Search by specialty{% endblock %}
+{% block body_class %}photo-page{% endblock %}
 {% block content %}
-<div class="row justify-content-center py-4">
-  <div class="col-lg-7">
-    <h1 class="h2">Search by specialty</h1>
-    <p style="color:var(--muted)">Prefer to describe how you feel? <a href="{% url 'search_by_sym' %}">Search by symptom</a>.</p>
-    {% if error %}<div class="alert alert-warning">{{ error }}</div>{% endif %}
-    <form class="panel" action="{% url 'map_view' %}" method="post">
-      {% csrf_token %}
-      <div class="form-group">
-        <label for="category">Specialty</label>
-        <select id="category" name="category" class="custom-select">
-          <option value="">Any (general hospitals)</option>
-          {% for c in cats %}<option value="{{ c.0 }}" {% if form.category == c.0 %}selected{% endif %}>{{ c.1 }}</option>{% endfor %}
-        </select>
+<section class="photo-hero" style="--photo: url('{% static 'images/background.jpg' %}')">
+  <div class="container">
+    <div class="glass">
+      <div class="seg" role="tablist" aria-label="Search type">
+        <a href="{% url 'search_by_sym' %}" class="" >By symptom</a>
+        <a href="{% url 'search' %}" class="on" aria-current="page">By specialty</a>
       </div>
-      {% include 'hosp_rec_app/_search_location.html' %}
-      <button type="submit" class="btn btn-primary btn-lg btn-block">Find hospitals</button>
-    </form>
+      {% if error %}<div class="alert alert-warning">{{ error }}</div>{% endif %}
+      <form action="{% url 'map_view' %}" method="post">
+        {% csrf_token %}
+        <div class="form-group">
+          <label for="category">Specialty</label>
+          <select id="category" name="category" class="custom-select">
+            <option value="">Any (general hospitals)</option>
+            {% for c in cats %}<option value="{{ c.0 }}" {% if form.category == c.0 %}selected{% endif %}>{{ c.1 }}</option>{% endfor %}
+          </select>
+        </div>
+        {% include 'hosp_rec_app/_search_location.html' %}
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Find hospitals</button>
+      </form>
+      <p class="sos">Emergency? Call <b>102</b></p>
+    </div>
   </div>
-</div>
+</section>
 {% endblock %}
 {% block scripts %}{% include 'hosp_rec_app/_search_script.html' %}{% endblock %}

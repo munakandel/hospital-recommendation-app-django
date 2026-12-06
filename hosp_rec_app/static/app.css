@@ -93,3 +93,34 @@ h1, h2, h3, .brand { font-family: "Mukta", "Source Sans 3", sans-serif; }
 }
 @media (prefers-reduced-motion: reduce) { .chip, .pin, .hosp { transition: none; } }
 .origin-note{font-size:.92rem;color:#5b6770;margin:.2rem 0 .6rem}
+
+/* Photo search pages: doctor photo behind a frosted form card */
+.photo-page main.container { max-width: none; padding: 0; }
+.photo-page footer { padding-top: 24px; }
+.photo-hero { position: relative; min-height: calc(100vh - 58px); display: flex; align-items: center; padding: 36px 0 48px;
+  background: linear-gradient(100deg, rgba(10,25,45,.86) 0%, rgba(10,25,45,.62) 42%, rgba(10,25,45,.12) 75%), var(--photo) right center / cover no-repeat, #1b2633; }
+.photo-hero .container { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; max-width: 1140px; }
+@media (min-width: 992px) { .photo-hero .container { grid-template-columns: minmax(0, 470px) minmax(0, 1fr); align-items: start; } .photo-copy { grid-column: 1; } .glass { grid-column: 1; } }
+.photo-copy { color: #fff; }
+.photo-copy .kicker { font-family: "Mukta", sans-serif; font-weight: 700; color: #FFB3BF; margin: 0 0 6px; font-size: 18px; }
+.photo-copy h1 { font-family: "Mukta", sans-serif; font-weight: 800; font-size: clamp(34px, 4.6vw, 50px); line-height: 1.05; margin: 0 0 10px; }
+.photo-copy .sub { color: rgba(255,255,255,.85); font-size: 18px; max-width: 30em; margin: 0; }
+.glass { background: rgba(255,255,255,.92); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 18px; padding: 22px 24px 24px; box-shadow: 0 24px 60px rgba(0,0,0,.35); max-width: 470px; }
+.seg { display: grid; grid-template-columns: 1fr 1fr; background: #E9EEF4; border-radius: 12px; padding: 4px; margin-bottom: 18px; }
+.seg a { text-align: center; padding: 9px 8px; border-radius: 9px; font-weight: 700; color: var(--muted); text-decoration: none !important; transition: background .15s, color .15s; }
+.seg a:hover { color: var(--ink); }
+.seg a.on { background: #fff; color: var(--blue); box-shadow: 0 1px 4px rgba(0,0,0,.12); }
+.glass .hint { color: var(--muted); }
+.glass .btn-primary { border-radius: 12px; box-shadow: 0 8px 20px rgba(15,91,167,.35); transition: transform .15s, box-shadow .15s, background .15s; }
+.glass .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 12px 26px rgba(15,91,167,.42); }
+.glass-note { font-size: 14px; color: #6B1220; background: #FDF1F3; border-radius: 10px; padding: 10px 12px; margin: 16px 0 0; }
+.glass .form-control:focus, .glass .custom-select:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(15,91,167,.18); }
+@media (prefers-reduced-motion: no-preference) { .photo-copy, .glass { animation: rise .5s ease both; } .glass { animation-delay: .08s; } @keyframes rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } } }
+@media (max-width: 991px) { .photo-hero { background-position: 70% center; min-height: 0; } .glass { max-width: none; } }
+
+.sos { display: inline-block; font-size: 14px; color: #6B1220; background: #FDF1F3; border-radius: 999px; padding: 6px 12px; margin: 14px 0 0; }
+.or .sos { margin: 0 0 0 10px; }
+.res-tags { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+.res-tags .chip { min-height: 36px; padding: 6px 14px; }
+.tag { display: inline-flex; align-items: center; min-height: 36px; padding: 6px 14px; border-radius: 999px; background: #E9EEF4; color: var(--ink); font-weight: 600; font-size: 15px; }
+.tag-blue { background: var(--blue-soft); color: var(--blue); }

@@ -4,15 +4,13 @@
 {% block content %}
 <section class="home-hero">
   <div class="home-copy">
-    <p class="np" lang="ne">नजिकको अस्पताल खोज्नुहोस्</p>
-    <h1>Find the right hospital near you, fast.</h1>
-    <p class="lead">Tell us what's wrong or what care you need. We'll list hospitals in Nepal by distance, put them on a map, and give you directions.</p>
-    <p class="quick-label">What's going on?</p>
+    <h1>Find a hospital near you</h1>
+    <p class="quick-label">Symptoms</p>
     <div class="quick">
       {% for label, q in quick %}<a class="chip" href="{% url 'search_by_sym' %}?q={{ q|urlencode }}">{{ label }}</a>{% endfor %}
       <a class="chip chip-alt" href="{% url 'search_by_sym' %}">Something else…</a>
     </div>
-    <p class="or">Know the department? <a href="{% url 'search' %}">Search by specialty</a></p>
+    <p class="or"><a class="btn btn-outline-primary" href="{% url 'search' %}">Search by specialty</a> <span class="sos">Emergency? Call <b>102</b></span></p>
   </div>
   <figure class="home-map">
     {% if not count %}<p class="alert alert-info mb-2">Hospital data is being updated. Searches will show results again in a few minutes.</p>{% endif %}
@@ -21,30 +19,6 @@
   </figure>
 </section>
 
-<section class="steps" aria-label="How it works">
-  <div class="step"><b>1</b><span>Describe a symptom or pick a specialty</span></div>
-  <div class="step"><b>2</b><span>Share your location or type a place</span></div>
-  <div class="step"><b>3</b><span>See the nearest matching hospitals and get directions</span></div>
-</section>
-
-<div class="row mt-2">
-  <div class="col-lg-8 mb-3">
-    <div class="panel">
-      <h2 class="h5">With a free account you can also</h2>
-      <p class="mb-2" style="color:var(--muted)">save favourite hospitals (they show first in every search) and keep a list of upcoming visits.</p>
-      {% if user.is_authenticated %}
-        <a class="btn btn-outline-primary btn-sm" href="{% url 'preferences' %}">My favourites</a>
-        <a class="btn btn-outline-primary btn-sm" href="{% url 'schedule' %}">My visits</a>
-      {% else %}
-        <a class="btn btn-primary btn-sm" href="{% url 'login' %}">Log in or try the demo account</a>
-        <a class="btn btn-outline-primary btn-sm" href="{% url 'register' %}">Create an account</a>
-      {% endif %}
-    </div>
-  </div>
-  <div class="col-lg-4 mb-3">
-    <p class="note mb-0"><b>Emergency?</b> Don't search: call <b>102</b> for an ambulance in Nepal. This tool suggests hospitals; it is not medical advice.</p>
-  </div>
-</div>
 {{ hospitals|json_script:"hosp-data" }}
 {% endblock %}
 {% block scripts %}
