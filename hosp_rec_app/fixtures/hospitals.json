@@ -484,20 +484,6 @@
  },
  {
   "model": "hosp_rec_app.hospital",
-  "pk": 81637984,
-  "fields": {
-   "hosName": "Millennium Aesthetics",
-   "address": "Gangato Kulo Marg, Lalitpur",
-   "hosImage": "",
-   "hosLat": 27.676207,
-   "hosLong": 85.301255,
-   "contact": null,
-   "hosType": "Private",
-   "hosSpec": []
-  }
- },
- {
-  "model": "hosp_rec_app.hospital",
   "pk": 87162451,
   "fields": {
    "hosName": "Salyan Health Post",
@@ -1126,20 +1112,6 @@
  },
  {
   "model": "hosp_rec_app.hospital",
-  "pk": 180284378,
-  "fields": {
-   "hosName": "Health Post Jaljala 4",
-   "address": "Fatkedhunga",
-   "hosImage": "",
-   "hosLat": 28.338332,
-   "hosLong": 83.587019,
-   "contact": null,
-   "hosType": "Private",
-   "hosSpec": []
-  }
- },
- {
-  "model": "hosp_rec_app.hospital",
   "pk": 180637617,
   "fields": {
    "hosName": "Chhapa health post(छाप डाडां)",
@@ -1576,20 +1548,6 @@
  },
  {
   "model": "hosp_rec_app.hospital",
-  "pk": 235018117,
-  "fields": {
-   "hosName": "भटना पालिका स्वास्थ्य केन्द्र",
-   "address": null,
-   "hosImage": "",
-   "hosLat": 29.620382,
-   "hosLong": 80.773908,
-   "contact": null,
-   "hosType": "Private",
-   "hosSpec": []
-  }
- },
- {
-  "model": "hosp_rec_app.hospital",
   "pk": 236622338,
   "fields": {
    "hosName": "Bharosa Hospital",
@@ -1888,22 +1846,6 @@
  },
  {
   "model": "hosp_rec_app.hospital",
-  "pk": 263216926,
-  "fields": {
-   "hosName": "Hetauda Community Eye Hospital",
-   "address": "NetraJyoti Marg, Hetauda",
-   "hosImage": "",
-   "hosLat": 27.426928,
-   "hosLong": 85.02641,
-   "contact": null,
-   "hosType": "Private",
-   "hosSpec": [
-    "Ophthalmology"
-   ]
-  }
- },
- {
-  "model": "hosp_rec_app.hospital",
   "pk": 263263811,
   "fields": {
    "hosName": "Liku health post",
@@ -1953,34 +1895,6 @@
    "hosImage": "",
    "hosLat": 27.617975,
    "hosLong": 85.319617,
-   "contact": null,
-   "hosType": "Private",
-   "hosSpec": []
-  }
- },
- {
-  "model": "hosp_rec_app.hospital",
-  "pk": 264302465,
-  "fields": {
-   "hosName": "Help_Post",
-   "address": null,
-   "hosImage": "",
-   "hosLat": 27.00363,
-   "hosLong": 87.26132,
-   "contact": null,
-   "hosType": "Private",
-   "hosSpec": []
-  }
- },
- {
-  "model": "hosp_rec_app.hospital",
-  "pk": 264670718,
-  "fields": {
-   "hosName": "Saptakoshi Hospital Pvt. Ltd",
-   "address": null,
-   "hosImage": "",
-   "hosLat": 26.447447,
-   "hosLong": 87.277467,
    "contact": null,
    "hosType": "Private",
    "hosSpec": []
@@ -2833,20 +2747,6 @@
    "hosImage": "",
    "hosLat": 27.698003,
    "hosLong": 85.304213,
-   "contact": null,
-   "hosType": "Private",
-   "hosSpec": []
-  }
- },
- {
-  "model": "hosp_rec_app.hospital",
-  "pk": 357990201,
-  "fields": {
-   "hosName": "Health post",
-   "address": null,
-   "hosImage": "",
-   "hosLat": 28.351485,
-   "hosLong": 81.715247,
    "contact": null,
    "hosType": "Private",
    "hosSpec": []
@@ -6466,12 +6366,12 @@
   "model": "hosp_rec_app.hospital",
   "pk": 914729121,
   "fields": {
-   "hosName": "Prime Hospital Private Limited",
-   "address": "Rangeli Road, Biratnagar",
+   "hosName": "Golden Hospital",
+   "address": "Rangeli Road",
    "hosImage": "",
    "hosLat": 26.458249,
    "hosLong": 87.284348,
-   "contact": "021-517777",
+   "contact": "021521809",
    "hosType": "Private",
    "hosSpec": []
   }
@@ -6528,6 +6428,20 @@
    "hosLat": 27.731447,
    "hosLong": 85.330015,
    "contact": "01-4413043",
+   "hosType": "Private",
+   "hosSpec": []
+  }
+ },
+ {
+  "model": "hosp_rec_app.hospital",
+  "pk": 916607338,
+  "fields": {
+   "hosName": "Welcare Hospital and Research Centre",
+   "address": null,
+   "hosImage": "",
+   "hosLat": 27.707943,
+   "hosLong": 85.33526,
+   "contact": "01-4426135",
    "hosType": "Private",
    "hosSpec": []
   }
@@ -6931,7 +6845,7 @@
   "model": "hosp_rec_app.hospital",
   "pk": 923275409,
   "fields": {
-   "hosName": "Grande International Hospital",
+   "hosName": "Grande Hospital",
    "address": "11 16 16",
    "hosImage": "",
    "hosLat": 27.752919,
@@ -7015,12 +6929,12 @@
   "model": "hosp_rec_app.hospital",
   "pk": 924088279,
   "fields": {
-   "hosName": "Frontline Hospital (Battisputali)",
-   "address": "Lal Bahadur Bum Marg",
+   "hosName": "Frontline Hospital",
+   "address": null,
    "hosImage": "",
    "hosLat": 27.702621,
    "hosLong": 85.338471,
-   "contact": "01 5970132",
+   "contact": null,
    "hosType": "Private",
    "hosSpec": []
   }
@@ -7586,7 +7500,7 @@
    "hosName": "B.P. Koirala Memorial Cancer Hospital",
    "address": null,
    "hosImage": "",
-   "hosLat": 27.664905,
+   "hosLat": 27.664869,
    "hosLong": 84.416593,
    "contact": null,
    "hosType": "Private",
@@ -8554,8 +8468,8 @@
    "hosName": "Manahari Hospital",
    "address": null,
    "hosImage": "",
-   "hosLat": 27.540259,
-   "hosLong": 84.807682,
+   "hosLat": 27.540243,
+   "hosLong": 84.807629,
    "contact": null,
    "hosType": "Private",
    "hosSpec": []
@@ -8861,22 +8775,6 @@
    "contact": null,
    "hosType": "Private",
    "hosSpec": []
-  }
- },
- {
-  "model": "hosp_rec_app.hospital",
-  "pk": 1045725462,
-  "fields": {
-   "hosName": "Kalika Dental Care",
-   "address": "Nawalpur",
-   "hosImage": "",
-   "hosLat": 27.639874,
-   "hosLong": 84.11982,
-   "contact": null,
-   "hosType": "Private",
-   "hosSpec": [
-    "Dentistry"
-   ]
   }
  },
  {
@@ -9964,6 +9862,20 @@
  },
  {
   "model": "hosp_rec_app.hospital",
+  "pk": 1132372515,
+  "fields": {
+   "hosName": "Nepal Red Cross",
+   "address": null,
+   "hosImage": "",
+   "hosLat": 28.630105,
+   "hosLong": 82.452137,
+   "contact": null,
+   "hosType": "Private",
+   "hosSpec": []
+  }
+ },
+ {
+  "model": "hosp_rec_app.hospital",
   "pk": 1133066940,
   "fields": {
    "hosName": "Shanischare Governmental Hospital",
@@ -9976,6 +9888,20 @@
    "hosSpec": [
     "Psychiatry"
    ]
+  }
+ },
+ {
+  "model": "hosp_rec_app.hospital",
+  "pk": 1135336689,
+  "fields": {
+   "hosName": "Rukum District Hospital",
+   "address": null,
+   "hosImage": "",
+   "hosLat": 28.641627,
+   "hosLong": 82.452642,
+   "contact": null,
+   "hosType": "Private",
+   "hosSpec": []
   }
  },
  {
@@ -10323,6 +10249,20 @@
  },
  {
   "model": "hosp_rec_app.hospital",
+  "pk": 1166616523,
+  "fields": {
+   "hosName": "Ganeshpur Health Post",
+   "address": "Jharbeni",
+   "hosImage": "",
+   "hosLat": 28.122993,
+   "hosLong": 83.862808,
+   "contact": null,
+   "hosType": "Private",
+   "hosSpec": []
+  }
+ },
+ {
+  "model": "hosp_rec_app.hospital",
   "pk": 1167814819,
   "fields": {
    "hosName": "Yogkarma Panchakarma Pradeshik Ayurvedik Hospital",
@@ -10400,6 +10340,20 @@
    "hosImage": "",
    "hosLat": 28.210156,
    "hosLong": 83.984056,
+   "contact": null,
+   "hosType": "Private",
+   "hosSpec": []
+  }
+ },
+ {
+  "model": "hosp_rec_app.hospital",
+  "pk": 1186075524,
+  "fields": {
+   "hosName": "Ganeshpur Health Post",
+   "address": "Putalikhet Setidovan Sadak",
+   "hosImage": "",
+   "hosLat": 28.123002,
+   "hosLong": 83.862515,
    "contact": null,
    "hosType": "Private",
    "hosSpec": []
@@ -10812,20 +10766,6 @@
  },
  {
   "model": "hosp_rec_app.hospital",
-  "pk": 1218832929,
-  "fields": {
-   "hosName": "Manisha Medical",
-   "address": null,
-   "hosImage": "",
-   "hosLat": 26.647216,
-   "hosLong": 88.153958,
-   "contact": null,
-   "hosType": "Private",
-   "hosSpec": []
-  }
- },
- {
-  "model": "hosp_rec_app.hospital",
   "pk": 1218871885,
   "fields": {
    "hosName": "Biratnagar Eye Hospital",
@@ -11118,7 +11058,7 @@
    "address": "Nakhu corridor Road Project 2",
    "hosImage": "",
    "hosLat": 27.662416,
-   "hosLong": 85.302802,
+   "hosLong": 85.302803,
    "contact": "+977 01 4217766",
    "hosType": "Private",
    "hosSpec": []
@@ -11304,6 +11244,22 @@
    "contact": null,
    "hosType": "Private",
    "hosSpec": []
+  }
+ },
+ {
+  "model": "hosp_rec_app.hospital",
+  "pk": 1262753513,
+  "fields": {
+   "hosName": "Geta Eye Hospital, Dadeldhura",
+   "address": null,
+   "hosImage": "",
+   "hosLat": 29.295627,
+   "hosLong": 80.585635,
+   "contact": null,
+   "hosType": "Private",
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -12416,7 +12372,7 @@
    "hosImage": "",
    "hosLat": 27.678216,
    "hosLong": 84.430785,
-   "contact": "+977 56516287",
+   "contact": null,
    "hosType": "Private",
    "hosSpec": [
     "Ophthalmology"
@@ -13777,7 +13733,7 @@
    "hosName": "College Of Medical Sciences Teaching Hospital",
    "address": null,
    "hosImage": "",
-   "hosLat": 27.683661,
+   "hosLat": 27.683653,
    "hosLong": 84.436009,
    "contact": null,
    "hosType": "Private",
@@ -14702,20 +14658,6 @@
  },
  {
   "model": "hosp_rec_app.hospital",
-  "pk": 1584019236,
-  "fields": {
-   "hosName": "Pushpanjali Hospital Pvt. Ltd.",
-   "address": "Balmandir Road, Bharatpur, Chitwan",
-   "hosImage": "",
-   "hosLat": 27.675209,
-   "hosLong": 84.432145,
-   "contact": null,
-   "hosType": "Private",
-   "hosSpec": []
-  }
- },
- {
-  "model": "hosp_rec_app.hospital",
   "pk": 1587849066,
   "fields": {
    "hosName": "Gawashi Policlinc pvt ltd",
@@ -15546,6 +15488,20 @@
  },
  {
   "model": "hosp_rec_app.hospital",
+  "pk": 1624025306,
+  "fields": {
+   "hosName": "Sallay Hospital Areya",
+   "address": null,
+   "hosImage": "",
+   "hosLat": 28.641014,
+   "hosLong": 82.452359,
+   "contact": null,
+   "hosType": "Private",
+   "hosSpec": []
+  }
+ },
+ {
+  "model": "hosp_rec_app.hospital",
   "pk": 1627135231,
   "fields": {
    "hosName": "Sahari Swasthya Kendra",
@@ -16243,11 +16199,27 @@
    "hosName": "Mehelkuna Hospital",
    "address": null,
    "hosImage": "",
-   "hosLat": 28.436175,
-   "hosLong": 81.849947,
+   "hosLat": 28.436471,
+   "hosLong": 81.849589,
    "contact": "083-410111",
    "hosType": "Private",
    "hosSpec": []
+  }
+ },
+ {
+  "model": "hosp_rec_app.hospital",
+  "pk": 1689455997,
+  "fields": {
+   "hosName": "Mehalkuna Eye Care Center",
+   "address": null,
+   "hosImage": "",
+   "hosLat": 28.436368,
+   "hosLong": 81.849145,
+   "contact": "9864397001",
+   "hosType": "Private",
+   "hosSpec": [
+    "Ophthalmology"
+   ]
   }
  },
  {
@@ -17527,8 +17499,8 @@
    "hosName": "Saptakoshi Hospital & Nursing Home",
    "address": null,
    "hosImage": "",
-   "hosLat": 26.447232,
-   "hosLong": 87.277551,
+   "hosLat": 26.447218,
+   "hosLong": 87.277632,
    "contact": "021-472063",
    "hosType": "Private",
    "hosSpec": []
@@ -17617,8 +17589,8 @@
    "hosName": "Saptakoshi Hospital Pvt. Ltd",
    "address": null,
    "hosImage": "",
-   "hosLat": 26.447522,
-   "hosLong": 87.277743,
+   "hosLat": 26.447476,
+   "hosLong": 87.27759,
    "contact": "9852027104",
    "hosType": "Private",
    "hosSpec": []
@@ -17668,6 +17640,20 @@
    "hosSpec": [
     "Oncology"
    ]
+  }
+ },
+ {
+  "model": "hosp_rec_app.hospital",
+  "pk": 1778463108,
+  "fields": {
+   "hosName": "Golden Hospital",
+   "address": null,
+   "hosImage": "",
+   "hosLat": 26.458525,
+   "hosLong": 87.284223,
+   "contact": "9807335055",
+   "hosType": "Private",
+   "hosSpec": []
   }
  },
  {
@@ -17746,12 +17732,12 @@
   "model": "hosp_rec_app.hospital",
   "pk": 1778463115,
   "fields": {
-   "hosName": "Biratnagar Nursing Home Pvt.Ltd",
-   "address": "Kamal Pokhari Marg",
+   "hosName": "Biratnagar Aspatal Pvt.Ltd",
+   "address": null,
    "hosImage": "",
    "hosLat": 26.46661,
    "hosLong": 87.278293,
-   "contact": "021-571042",
+   "contact": "9852026356",
    "hosType": "Private",
    "hosSpec": []
   }
@@ -22206,8 +22192,8 @@
    "hosName": "Lumbini Netra Bigyan Adhyan Sansthan",
    "address": null,
    "hosImage": "",
-   "hosLat": 27.477523,
-   "hosLong": 83.284187,
+   "hosLat": 27.477478,
+   "hosLong": 83.28416,
    "contact": null,
    "hosType": "Private",
    "hosSpec": [
@@ -23013,22 +22999,6 @@
  },
  {
   "model": "hosp_rec_app.hospital",
-  "pk": 1959189082,
-  "fields": {
-   "hosName": "सामुदायिक आँखा अस्पताल मेहेलकुना",
-   "address": null,
-   "hosImage": "",
-   "hosLat": 28.437322,
-   "hosLong": 81.8565,
-   "contact": null,
-   "hosType": "Private",
-   "hosSpec": [
-    "Ophthalmology"
-   ]
-  }
- },
- {
-  "model": "hosp_rec_app.hospital",
   "pk": 1960210094,
   "fields": {
    "hosName": "Narayani Samydayik Hospital",
@@ -23176,20 +23146,6 @@
    "hosImage": "",
    "hosLat": 28.575723,
    "hosLong": 81.023243,
-   "contact": null,
-   "hosType": "Private",
-   "hosSpec": []
-  }
- },
- {
-  "model": "hosp_rec_app.hospital",
-  "pk": 1963759068,
-  "fields": {
-   "hosName": "Rukum District Hospital, Salley Rukum",
-   "address": null,
-   "hosImage": "",
-   "hosLat": 28.641152,
-   "hosLong": 82.452635,
    "contact": null,
    "hosType": "Private",
    "hosSpec": []
@@ -23410,11 +23366,9 @@
    "hosImage": "",
    "hosLat": 27.678535,
    "hosLong": 84.430825,
-   "contact": "+977 56595232",
+   "contact": null,
    "hosType": "Private",
-   "hosSpec": [
-    "Pediatrics"
-   ]
+   "hosSpec": []
   }
  },
  {
@@ -23680,6 +23634,20 @@
    "hosImage": "",
    "hosLat": 26.64508,
    "hosLong": 86.910811,
+   "contact": null,
+   "hosType": "Private",
+   "hosSpec": []
+  }
+ },
+ {
+  "model": "hosp_rec_app.hospital",
+  "pk": 1993065355,
+  "fields": {
+   "hosName": "patarasi health post mathachaur",
+   "address": null,
+   "hosImage": "",
+   "hosLat": 29.295071,
+   "hosLong": 82.355388,
    "contact": null,
    "hosType": "Private",
    "hosSpec": []
